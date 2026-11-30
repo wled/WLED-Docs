@@ -16,7 +16,10 @@ The receiver decodes only the active segment records advertised in byte 39, and 
 
 The version-12 UDP SYNC notification packet size is `41 + 36 × getMaxSegments()` bytes.
 
-WLED can only sync up to 39 active segments, due to a message size limitation in the underlying espressif framework.
+### Limitations
+
+* WLED can only sync up to 39 active segments, due to a message size limit in the underlying espressif framework.
+* The notifier protocol never synchronises segment _names_ because the UDP message size limit (1460 bytes) does not allow them to be included. As a workaround, you could look into the [udp_name_sync](https://github.com/wled/WLED/tree/main/usermods/udp_name_sync) usermod.
 
 ### Usage
 
