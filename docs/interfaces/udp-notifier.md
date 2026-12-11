@@ -145,7 +145,7 @@ Every color update has the potential to trigger a notification.
 
 | UDP Version | Description | WLED Version |
 | --- | --- | --- |
-0 | Basic Support | 0.3
+0 | Basic Support | 0.3 - removed in WLED 16.1
 1 | White Value supported | 0.4p
 2 | Secondary Color supported | 0.4
 3 | Effect Intensity supported | 0.5.0
