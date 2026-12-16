@@ -39,10 +39,16 @@ The easiest way to preview the documentation locally is with Docker, but you can
 
 #### Run Locally with Docker
 
-You must have [Docker](https://www.docker.com/products/docker-desktop/) installed. From a terminal in the `WLED-Docs` folder, run:
+You must have [Docker](https://www.docker.com/products/docker-desktop/) installed. From a terminal in the `WLED-Docs` folder, build the preview image once (it adds the `mkdocs-redirects` plugin to the official mkdocs-material image):
 
+```bash
+docker build -t wled-docs .
 ```
-docker run --rm -it -p 8000:8000 -v ${PWD}:/docs squidfunk/mkdocs-material
+
+Then start the preview:
+
+```bash
+docker run --rm -it -p 8000:8000 -v ${PWD}:/docs wled-docs
 ```
 
 The docker container builds and serves the site. You can see it at <http://localhost:8000>. Use <kbd>Ctrl-C</kbd> to stop the server. See the [mkdocs-material documentation](https://squidfunk.github.io/mkdocs-material/creating-your-site/#previewing-as-you-write) for more info.
@@ -50,5 +56,5 @@ The docker container builds and serves the site. You can see it at <http://local
 #### Run Locally with mkdocs
 
 1. You must have [Python](https://www.python.org/) installed.
-2. Building the docs requires [mkdocs-material](https://squidfunk.github.io/mkdocs-material/getting-started/). This can be installed with pip or [pipx](https://github.com/pypa/pipx).
+2. Building the docs requires [mkdocs-material](https://squidfunk.github.io/mkdocs-material/getting-started/) and [mkdocs-redirects](https://github.com/mkdocs/mkdocs-redirects). Install both with pip (`pip install mkdocs-material mkdocs-redirects`) or [pipx](https://github.com/pypa/pipx).
 3. From the `WLED-Docs` directory, run `mkdocs serve`. This will build the site and serve it. View the site at <http://localhost:8000>.

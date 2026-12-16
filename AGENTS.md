@@ -169,7 +169,8 @@ To preview the site locally before submitting:
 
 **Docker (recommended):**
 ```bash
-docker run --rm -it -p 8000:8000 -v ${PWD}:/docs squidfunk/mkdocs-material
+docker build -t wled-docs .
+docker run --rm -it -p 8000:8000 -v ${PWD}:/docs wled-docs
 ```
 
 **Python/pip:**
