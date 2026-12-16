@@ -27,6 +27,39 @@ Secure access control cannot be implemented over insecure connection. **The reve
 Reverse proxy cannot run on the WLED device.
 You need a server in your local network to perform the encryption and proxying.
 
+HTTPS is also needed for WLED's cross-site request protection to accept settings changes made through the proxy.
+
+# Cross-Site request protection
+
+From v16.1, WLED blocks requests from other websites that try to change sensitive settings.
+Without this protection, a malicious website you visit could send requests to your WLED device in the background, using your own browser on your home network.
+
+## What is protected
+
+Requests from other websites are refused for:
+
+- saving settings and writing the configuration (`/json/cfg`)
+- uploading and deleting files
+- firmware updates (OTA), bootloader updates, and reverting an update
+
+Controlling the lights, presets and reading the state stay open, so integrations and other tools keep working.
+
+## Which addresses work
+
+Settings changes made are accepted when you open WLED using:
+
+- its IP address, e.g. `http://192.168.1.50`
+- a local name: a single word like `http://wled`, or a name ending in `.local`, `.lan`, `.internal`, `.home.arpa`, `.localdomain` or `.fritz.box`, e.g. `http://wled-a1b2c3.local`
+- an HTTPS reverse proxy, under any domain name
+- most non-browser clients, like `curl` or custom API integrations
+
+Other tools on your local network (private IP addresses or the local names above) may also send changes to WLED.
+
+!!! warning "Public Domain Names Without HTTPS"
+    If you open WLED over plain HTTP using a public domain name, e.g. `http://lights.mydomain.example` (local "split DNS" names or an HTTP-only reverse proxy), WLED refuses settings changes, file uploads and updates.
+    This protects against "DNS rebinding", where a malicious website points its own domain name at your WLED device.
+    Use the IP address, a local name, or an HTTPS reverse proxy instead. Light control still works.
+
 # Example
 
 Assuming the following network setup, using Caddy as a reverse proxy:
