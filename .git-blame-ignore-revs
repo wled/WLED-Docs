@@ -1,0 +1,5 @@
+# Commits that git blame should skip. GitHub uses this file automatically, locally run:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Migrate from Material for MkDocs to Astro Starlight
+8012a56b624a4c7b134a36a8dc03f0956b2ce27c
