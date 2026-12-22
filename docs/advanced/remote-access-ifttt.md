@@ -1,8 +1,5 @@
 ---
 title: Remote Access / IFTTT
-hide:
-  # - navigation
-  # - toc
 ---
 
 WLED is open-source, DIY software. This means all services are hosted locally on your ESP8266/32.

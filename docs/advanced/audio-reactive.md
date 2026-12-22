@@ -1,8 +1,5 @@
 ---
 title: Audio Reactive WLED
-hide:
-  # - navigation
-  # - toc
 ---
 
 ## What is Audio Reactive WLED?
@@ -25,9 +22,10 @@ Audio Reactive (AR) works across the ESP family, with a few differences per vari
 - **ESP32-C3** — I2S digital microphones only (since WLED v16.0)
 - **ESP8266** — no microphone input; can participate in AR via network sync (receive mode only)
 
-!!! Note "Left Channel"
-    Both digital microphones and line-in adapters must provide sound input via the LEFT audio channel.
-    For the INMP441, this is achieved by wiring the 'L/R' connection to GND (ground).
+:::note[Left Channel]
+Both digital microphones and line-in adapters must provide sound input via the LEFT audio channel.
+For the INMP441, this is achieved by wiring the 'L/R' connection to GND (ground).
+:::
 
 ### Microphones
 
@@ -37,11 +35,11 @@ Examples: INMP441, ICS-43434, ICS-43432.
 
 These microphones have an integrated ADC and output a clean digital signal. They give the best audio quality. The trade-off is that they need several GPIO pins, so keep wiring short and well-soldered to avoid noise issues.
 
-![Example I2S microphone](../assets/images/content/example_i2s_mic.jpg)
+![Example I2S microphone](/assets/images/content/example_i2s_mic.jpg)
 
 Some commercial controllers come with an integrated digital microphone or a plug-in socket for one. Check the board's silkscreen or manual for the correct GPIO assignments.
 
-![Example I2S microphone controller](../assets/images/content/example_i2s_mic_controller.jpg)
+![Example I2S microphone controller](/assets/images/content/example_i2s_mic_controller.jpg)
 
 #### PDM Microphones
 
@@ -55,16 +53,18 @@ Examples: MAX4466, MAX9814.
 
 These are the simplest to wire (just 3.3 V, GND, and one ADC pin), but the quality is poor. The ESP32's built-in ADC is not well suited for audio and is easily affected by power supply noise. Use a digital microphone instead if at all possible.
 
-![Example analog microphone](../assets/images/content/example_analog_mic.jpg)
+![Example analog microphone](/assets/images/content/example_analog_mic.jpg)
 
 **Recommended analog GPIO pins (Classic ESP32 only):** GPIO 36 (also labelled VP or ADC1\_CH0) is the best choice. GPIO 32–39 on ADC1 all work. **Do not use any ADC2 pin** (GPIO 0, 2, 4, 12–15, 25–27) — ADC2 conflicts with the WiFi radio and with I2S sampling, causing unreliable results.
 
-!!! warning "Analog microphones and analog buttons are mutually exclusive"
-    WLED can use an analog microphone **or** [analog buttons](/features/macros/#analog-button), but not both at the same time.
+:::caution[Analog microphones and analog buttons are mutually exclusive]
+WLED can use an analog microphone **or** [analog buttons](/features/macros/#analog-button), but not both at the same time.
+:::
 
-!!! failure "Don't Waste Your Money on Cheapest Hardware"
-    Some inexpensive sound sensors, such as the LM393, KY-038 or KY-037, only have an on/off output (i.e. they detect either "sound" or "silence"). Sometimes, there is an additional "analogue data out" pin, but the quality is extremely low.  
-     These "clap sensors" cannot be used with AudioReactive.
+:::danger[Don't Waste Your Money on Cheapest Hardware]
+Some inexpensive sound sensors, such as the LM393, KY-038 or KY-037, only have an on/off output (i.e. they detect either "sound" or "silence"). Sometimes, there is an additional "analogue data out" pin, but the quality is extremely low.  
+ These "clap sensors" cannot be used with AudioReactive.
+:::
 
 ### Line-In Options
 
@@ -78,20 +78,21 @@ The WLED-MM documentation provides further information on how to [connect common
 
 An example board with integrated line-in is the [LyraT](https://docs.espressif.com/projects/esp-adf/en/latest/design-guide/dev-boards/board-esp32-lyrat-v4.3.html).
 
-![Examples analog to I2S](../assets/images/content/examples_analog_to_i2s.jpg)
+![Examples analog to I2S](/assets/images/content/examples_analog_to_i2s.jpg)
 
 #### Analog Line-In
 
 A simple conditioning circuit (shown below) is needed to scale the line-out signal down to a level the ESP32 ADC can handle. Quality is limited for the same reasons as with analog microphones — this is a fallback option when an I2S adapter isn't available.
 
-![Example analog line-in](../assets/images/content/example_analog_linein.jpg)
+![Example analog line-in](/assets/images/content/example_analog_linein.jpg)
 
 As a temporary option, you can connect audio GND and one audio channel directly to an ESP32 ADC pin (e.g., GPIO 36), but results vary widely and this is not recommended for permanent installs.
 
 For more detail, see the [Sound Reactive WLED Wiki](https://mm.kno.wled.ge/soundreactive/introduction/).
 
-!!! warning "Press Reset after changing the microphone type"
-    After saving a change to the microphone type (or any audio input setting), press the physical **RST** button on your ESP32. WLED can't reconfigure the audio input on the fly — the I2S driver is set up at boot, so only a hard CPU reset picks up the new configuration.
+:::caution[Press Reset after changing the microphone type]
+After saving a change to the microphone type (or any audio input setting), press the physical **RST** button on your ESP32. WLED can't reconfigure the audio input on the fly — the I2S driver is set up at boot, so only a hard CPU reset picks up the new configuration.
+:::
 
 ## Configuration
 
@@ -148,8 +149,9 @@ You can change the UDP port in the Audio Reactive settings — useful if you wan
 
 This also means that ESP8266 devices can take full advantage of Audio Reactive effects — they just need to be set to receive mode and have a WLED ESP32 on the same network doing the audio capture.
 
-!!! tip "Sync not working or delayed?"
-    Disable **Wi-Fi Multimedia (WMM) Mode / QoS** on your Wi-Fi router. This setting can interfere with UDP multicast and is a common cause of sync dropouts or latency.
+:::tip[Sync not working or delayed?]
+Disable **Wi-Fi Multimedia (WMM) Mode / QoS** on your Wi-Fi router. This setting can interfere with UDP multicast and is a common cause of sync dropouts or latency.
+:::
 
 ### Audio Sync from a PC
 

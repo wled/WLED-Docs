@@ -1,8 +1,5 @@
 ---
 title: Settings
-hide:
-  # - navigation
-  # - toc
 ---
 
 Web-configurable settings are split in multiple sub-pages. This page is meant to clarify the purpose of each setting.
@@ -11,7 +8,7 @@ Web-configurable settings are split in multiple sub-pages. This page is meant to
 
 This sub-page offers options to connect the ESP to different WiFi/WLAN devices.
 
-![WiFi settings page](/assets/images/content/settings_wifi.png){ width="500" }
+<img src="/assets/images/content/settings_wifi.png" alt="WiFi settings page" width="500" loading="lazy" />
 
 | Setting name | Value Range | Description |
 |---|---|---|
@@ -21,7 +18,7 @@ BSSID | MAC address | Optional. Locks the connection to one specific access poin
 Static IP | 4x 0..255 | An optional static IPv4 address. Leave at 0.0.0.0 for DHCP. Also used by Ethernet
 Static gateway | 4x 0..255 | In a static config, your gateway's IPv4 address
 Static subnet mask | 4x 0..255 | In a static config, this normally is 255.255.255.0
-+ | - | Adds another WiFi network. WLED connects to the first one it finds
+\+ | - | Adds another WiFi network. WLED connects to the first one it finds
 DNS server address | 4x 0..255 | The DNS server to use. Defaults to 8.8.8.8
 mDNS address | String 0..32 | Name of your device for the Bonjour/Zeroconf protocol, reachable as `http://<name>.local`. Leave empty for no mDNS
 Client IP | - | The current IP of the ESP in the home network
@@ -54,7 +51,7 @@ The page also shows the total LED count and the power supply size needed for ful
 
 #### LED outputs
 
-![Two WS281x outputs configured on the LED settings page](/assets/images/content/settings_led.png){ width="400" }
+<img src="/assets/images/content/settings_led.png" alt="Two WS281x outputs configured on the LED settings page" width="400" loading="lazy" />
 
 WLED supports multiple outputs. To add an output, click the plus(+) button at the bottom of the "LED outputs" section; to remove the last output, click the minus(-) button. Below the plus/minus buttons is an indication of how much of the memory allocated to LEDs is being used by the configuration.
 
@@ -135,7 +132,7 @@ Target refresh rate | 0–250 FPS | 42 | Frame rate WLED aims for. 0 means unlim
 
 This sub-page changes the look of the web interface.
 
-![User Interface settings page](/assets/images/content/settings_ui.png){ width="500" }
+<img src="/assets/images/content/settings_ui.png" alt="User Interface settings page" width="500" loading="lazy" />
 
 | Setting name | Value Range | Description |
 |---|---|---|
@@ -172,7 +169,7 @@ Clear local storage | - | Clears the preset and palette data this browser has ca
 
 This sub-page configures external software synchronization interfaces.
 
-![Sync settings page](/assets/images/content/settings_sync.png){ width="500" }
+<img src="/assets/images/content/settings_sync.png" alt="Sync settings page" width="500" loading="lazy" />
 
 ### WLED Broadcast and ESP-NOW
 
@@ -278,9 +275,9 @@ Baud rate | select | Serial speed from 115200 to 1500000. Keep at 115200 to use 
 
 This sub-page configures the clock, sunrise and sunset, and preset automation.
 
-![Time settings page](/assets/images/content/settings_time.png){ width="500" }
+<img src="/assets/images/content/settings_time.png" alt="Time settings page" width="500" loading="lazy" />
 
-![Time settings page](/assets/images/content/settings_time.png){ width="500" }
+<img src="/assets/images/content/settings_time.png" alt="Time settings page" width="500" loading="lazy" />
 
 | Setting name | Value Range | Description |
 |---|---|---|
@@ -319,7 +316,7 @@ Up to 8 timers (plus sunrise and sunset) that apply a preset at a given time. Ea
 
 This sub-page manages permissions and updates.
 
-![Security settings page](/assets/images/content/settings_sec.png){ width="500" }
+<img src="/assets/images/content/settings_sec.png" alt="Security settings page" width="500" loading="lazy" />
 
 | Setting name | Value Range | Description |
 |---|---|---|

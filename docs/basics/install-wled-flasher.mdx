@@ -1,9 +1,8 @@
 ---
 title: Install using WLED ESP Flasher
-hide:
-  # - navigation
-  # - toc
 ---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
 
 ## 1. Downloading WLED firmware bin file
 
@@ -16,17 +15,23 @@ If you are not sure what binary you should use look at this page:
 
 The flasher is maintained in the [WLED-wemos-shield project](https://github.com/srg74/WLED-wemos-shield). Download it for your operating system:
 
-=== "Windows"
+<Tabs>
+<TabItem label="Windows">
 
-    [Download WLED ESP Flasher for Windows](https://github.com/srg74/WLED-wemos-shield/raw/master/resources/Firmware/WLED_%20ESP_Flasher/Windows.zip)
+[Download WLED ESP Flasher for Windows](https://github.com/srg74/WLED-wemos-shield/raw/master/resources/Firmware/WLED_%20ESP_Flasher/Windows.zip)
 
-    Unzip the file and start the flasher.
+Unzip the file and start the flasher.
 
-=== "macOS"
+</TabItem>
 
-    [Download WLED ESP Flasher for macOS](https://github.com/srg74/WLED-wemos-shield/raw/master/resources/Firmware/WLED_%20ESP_Flasher/macOS.zip)
+<TabItem label="macOS">
 
-    Unzip the file and start the flasher.
+[Download WLED ESP Flasher for macOS](https://github.com/srg74/WLED-wemos-shield/raw/master/resources/Firmware/WLED_%20ESP_Flasher/macOS.zip)
+
+Unzip the file and start the flasher.
+
+</TabItem>
+</Tabs>
 
 ## 3. Flashing firmware bin files
 

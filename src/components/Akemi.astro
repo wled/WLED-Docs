@@ -1,0 +1,53 @@
+---
+// Inline extra information, shown in a popover when Akemi is clicked:
+//   Some text. <Akemi>More details.</Akemi>
+import { createHash } from "node:crypto";
+import { Image } from "astro:assets";
+import akemi from "../assets/akemi.png";
+
+const content = await Astro.slots.render("default");
+const id = `akemi-${createHash("sha256").update(content).digest("hex").slice(0, 8)}`;
+---
+
+<span class="akemi not-content"
+  ><button type="button" popovertarget={id} aria-label="More information"
+    ><Image src={akemi} alt="" height={64} /></button
+  ><span {id} popover class="note" set:html={content} /></span
+>
+
+<style>
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    vertical-align: -0.15em;
+    transition: transform 0.15s;
+  }
+  button:hover {
+    transform: scale(1.15);
+  }
+  button :global(img) {
+    display: block;
+    width: auto;
+    height: 1.6em;
+  }
+  .note {
+    max-width: min(26rem, calc(100vw - 2rem));
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-text);
+    font-size: var(--sl-text-sm);
+    box-shadow: var(--sl-shadow-md);
+  }
+  /* Next to Akemi where supported, otherwise centered on the page */
+  @supports (position-area: bottom) {
+    .note {
+      margin: 0.25rem 0;
+      position-area: bottom;
+      position-try-fallbacks: flip-block;
+    }
+  }
+</style>

@@ -1,20 +1,19 @@
 ---
 title: Other Hardware
-hide:
-  # - navigation
-  # - toc
 ---
 
-!!! note ""
-    Still under construction, feel free to add to the list!
+:::note
+Still under construction, feel free to add to the list!
+:::
 
 This page lists some third-party hardware and/or tools that are working with WLED!
 
 Please use a decent and neutral description when adding things to this list.
 
-!!! tip
-    Lists are in alphabetical order. The position of an item in the list does not indicate how good it is or if it will fit your use case.
-    Please carefully compare all items in the category you are interested in, and you should find the one that suits your needs best in just a few minutes! 
+:::tip
+Lists are in alphabetical order. The position of an item in the list does not indicate how good it is or if it will fit your use case.
+Please carefully compare all items in the category you are interested in, and you should find the one that suits your needs best in just a few minutes! 
+:::
 
 ## Useful boards and addons
 
@@ -49,20 +48,21 @@ TXS0102, TXS0108 | Not recommended: these bidirectional levelshifters do work bu
 [F-Amp](https://pixelcontroller.com/store/accessories/54-famp-xconnect.html) | Level shifter/data booster
 Adafruit Shifter | https://www.adafruit.com/product/6066
 
-!!! warning
-    I2C shifters are generally too slow for addressable LEDs, so don't use them.  
-    ![No_I2C_Shifter](../assets/images/content/NoI2Cshifter.jpg)  
-    If you must: there is a [hack to make them work on short data lines](https://wled.discourse.group/t/levelshifter-analysis/11871/12)
+:::caution[Warning]
+I2C shifters are generally too slow for addressable LEDs, so don't use them.  
+![No_I2C_Shifter](/assets/images/content/NoI2Cshifter.jpg)  
+If you must: there is a [hack to make them work on short data lines](https://wled.discourse.group/t/levelshifter-analysis/11871/12)
+:::
 
 Further reading:
 [Logic Level Shifters for Driving LED Strips](https://electricfiredesign.com/2021/03/12/logic-level-shifters-for-driving-led-strips/)
 
 How to connect Levelshifters:
-![LS_32_R2](../assets/images/content/LS_32_R2.jpg)
-![74AHCT125 one output](../assets/images/content/pic1.jpg)
-![74AHCT125 two outputs](../assets/images/content/pic2.jpg)
-![TXS0108](../assets/images/content/pic3.jpg)
-![LS_245_R2](../assets/images/content/LS_245_R2.jpg)
+![LS_32_R2](/assets/images/content/LS_32_R2.jpg)
+![74AHCT125 one output](/assets/images/content/pic1.jpg)
+![74AHCT125 two outputs](/assets/images/content/pic2.jpg)
+![TXS0108](/assets/images/content/pic3.jpg)
+![LS_245_R2](/assets/images/content/LS_245_R2.jpg)
 
 ## USB/TTL adapters
 

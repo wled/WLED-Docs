@@ -1,8 +1,5 @@
 ---
 title: 2D and 1D Mixed Setup
-hide:
-  # - navigation
-  # - toc
 ---
 
 ## Overview

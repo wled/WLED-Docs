@@ -1,8 +1,5 @@
 ---
 title: Mapping
-hide:
-  # - navigation
-  # - toc
 ---
 
 WLED now has the ability to remap your LED strip programmatically.
@@ -62,7 +59,7 @@ Here, we have a serpentine of LEDs in 4 columns and 3 rows:
 }
 ```
 
-![wiring diagram of the 4x3 mapping](mapping/mapping_4x3.png)
+![wiring diagram of the 4x3 mapping](/advanced/mapping/mapping_4x3.png)
 
 A more complex example of 16 LEDs arrange in a double figure `∞` shape. This includes some missing LEDs showing up as `-1`.
 If a `ledmap.json` file exists, the `2d-gaps.json` file will be ignored.
@@ -80,4 +77,4 @@ If a `ledmap.json` file exists, the `2d-gaps.json` file will be ignored.
 }
 ```
 
-![wiring diagram of the double ∞ shape mapping](mapping/mapping_infinity_shape.png)
+![wiring diagram of the double ∞ shape mapping](/advanced/mapping/mapping_infinity_shape.png)

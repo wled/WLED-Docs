@@ -1,6 +1,6 @@
 # Thanks for improving the WLED Docs!
 
-This is the official [WLED](https://github.com/wled/WLED) user documentation, published at [kno.wled.ge](https://kno.wled.ge) with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). Every fix and addition helps other users, so thank you! 😊
+This is the official [WLED](https://github.com/wled/WLED) user documentation, published at [kno.wled.ge](https://kno.wled.ge) with [Starlight](https://starlight.astro.build/). Every fix and addition helps other users, so thank you! 😊
 
 ## The easiest way to start
 
@@ -29,32 +29,31 @@ We're harmonizing the docs for readability, so please follow the conventions in 
 - Be concise: drop filler like "it is worth noting that" or "simply".
 - Prefer plain words: "use" over "leverage", "feature" over "functionality".
 - Only claim what the evidence supports (don't write "proves" when it "suggests").
-- Use Material admonitions (`!!! info`, `!!! tip`, `!!! warning`, `!!! danger`) for callouts.
-- Store images in `docs/assets/images/content/`, not on external hosts. The WLED-Utils effect GIFs are the one exception.
-- Use root-relative internal links without the `.md` extension, e.g. `[Segments](/features/segments)`.
+- Use Starlight asides (`:::note`, `:::tip`, `:::caution`, `:::danger`) for callouts.
+- Store images in `public/assets/images/content/`, not on external hosts. The WLED-Utils effect GIFs are the one exception.
+- Use root-relative internal links without the file extension, e.g. `[Segments](/features/segments)`.
 
 The full [PR review checklist](AGENTS.md#pr-review-checklist) in AGENTS.md is what maintainers check against.
 
 ## Adding a new page
 
-A new page won't appear in the site until it's registered in the `nav:` section of `mkdocs.yml`. See the [README](README.md) for a step-by-step example. Indentation in `mkdocs.yml` matters.
+A new page won't appear in the menu until it's registered in `src/sidebar.mjs`. See the [README](README.md) for a step-by-step example.
 
 ## Previewing Locally
 
-**Docker (recommended):**
-
+**Node.js** ([version 24](https://nodejs.org/) or newer):
 ```bash
-docker run --rm -it -p 8000:8000 -v ${PWD}:/docs squidfunk/mkdocs-material
+npm ci
+npm run dev
 ```
 
-**Python/pip:**
-
+**Docker:**
 ```bash
-pip install mkdocs-material
-mkdocs serve
+docker build -t wled-docs .
+docker run --rm -it -p 4321:4321 -v ${PWD}/docs:/site/docs -v ${PWD}/src:/site/src -v ${PWD}/public:/site/public wled-docs
 ```
 
-Then open <http://localhost:8000>.
+Then visit <http://localhost:4321>.
 
 ## Deployment
 

@@ -1,0 +1,100 @@
+---
+// Landing page hero: full-width photo with logo, tagline and buttons.
+// The texts and links come from the `hero` front matter of the page.
+import { Image } from "astro:assets";
+import { LinkButton } from "@astrojs/starlight/components";
+import background from "../assets/hero.jpg";
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+---
+
+<div class="hero">
+  <Image
+    class="background"
+    src={background}
+    alt=""
+    widths={[640, 1280, 2000]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="content">
+    <img class="logo" src="https://s.wled.me/logo.svg" alt="WLED" width="1130" height="320" />
+    <h1 id="_top" data-page-title>{title}</h1>
+    {tagline && <p>{tagline}</p>}
+    <div class="actions">
+      {
+        actions.map(({ text, link, variant, icon }) => (
+          <LinkButton href={link} variant={variant} icon={icon?.type === "icon" ? icon.name : undefined}>
+            {text}
+          </LinkButton>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .hero {
+    /* The photo is dark, so the hero looks the same in both color schemes */
+    --sl-color-white: #fff;
+    --sl-color-black: #14100e;
+    --sl-color-text-accent: #ffb340;
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: min(38rem, 80vh);
+    margin-inline: calc(50% - 50vw);
+    padding: 4rem 1.5rem;
+    overflow: hidden;
+    background: #0b0706;
+    color: #fff;
+    text-align: center;
+  }
+  .background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+  }
+  /* Darkens the photo behind the text only, to keep it readable */
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at center, rgb(11 7 6 / 0.8), transparent);
+  }
+  .content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 46rem;
+  }
+  .logo {
+    width: min(24rem, 80%);
+    height: auto;
+  }
+  h1 {
+    font-size: clamp(var(--sl-text-3xl), 4.5vw, 3rem);
+    font-weight: 600;
+    line-height: var(--sl-line-height-headings);
+    color: #fff;
+    text-wrap: balance;
+  }
+  p {
+    font-size: var(--sl-text-xl);
+    color: #e8e2de;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+</style>

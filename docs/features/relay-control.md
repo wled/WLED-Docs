@@ -1,8 +1,5 @@
 ---
 title: Control a Relay
-hide:
-  # - navigation
-  # - toc
 ---
 
 Digital LED strips still use power when seemingly switched off, about 1W per 200 LEDs. In case you want to prevent that, you can completely cut power to the LEDs by adding a relay to your circuit. It is toggled by WLED when WLED is turned on/off (in the UI, or through other interfaces).

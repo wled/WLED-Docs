@@ -1,8 +1,5 @@
 ---
 title: Multi-strip Support
-hide:
-  # - navigation
-  # - toc
 ---
 
 WLED supports multiple LED outputs from one ESP board.

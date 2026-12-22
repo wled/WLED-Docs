@@ -1,8 +1,5 @@
 ---
 title: WLED UDP Sync
-hide:
-  # - navigation
-  # - toc
 ---
 
 ## Latest UDP Notifier Protocol
@@ -68,8 +65,9 @@ Sync packets received from pre-0.13.0 instances are treated as if sent in sync g
 
 ### Protocol description
 
-!!! warning
-    _Note: this info is partly out of date, see updated functionality in the code ([udp.cpp](https://github.com/wled/WLED/blob/master/wled00/udp.cpp))_
+:::caution[Warning]
+_Note: this info is partly out of date, see updated functionality in the code ([udp.cpp](https://github.com/wled/WLED/blob/master/wled00/udp.cpp))_
+:::
 
 When enabled, the module where a value was changed will send an UDP broadcast to a port (default 21324).
 Other modules that listen on this port will set themselves to the same color.
@@ -158,4 +156,3 @@ Every color update has the potential to trigger a notification.
 10 | CCT |
 11 | Segment records; released WLED 0.13.x uses 28-byte records |
 12 | 36-byte records with extended options, custom controls, and 2D bounds |
-

@@ -1,2 +1,6 @@
-# The image doesn't copy any files; the repo is mounted at runtime
+# Only the files needed to install and run Astro; the content is mounted at runtime
 *
+!package.json
+!package-lock.json
+!astro.config.mjs
+!tsconfig.json

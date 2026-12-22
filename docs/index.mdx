@@ -1,0 +1,65 @@
+---
+title: WLED
+head:
+  - tag: title
+    content: WLED - Easy to start. Impossible to outgrow.
+description: WLED is a fast, feature-rich and open source firmware for ESP32 boards that controls addressable LEDs, from simple strips to large matrices.
+template: splash
+hero:
+  title: An easy spark to start, a sky full of stars makes lighting to art
+  tagline: WLED - Easy to start. Impossible to outgrow.
+  actions:
+    - text: Your first light
+      link: /basics/getting-started/
+      icon: right-arrow
+    - text: Install now
+      link: https://install.wled.me
+      variant: secondary
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+## From Zero to Glowing
+
+WLED turns an inexpensive ESP32 board and an LED strip into a light you control from your phone, your browser or your smart home. It runs on your own network, no cloud needed.
+
+<CardGrid>
+  <LinkCard title="1. Pick your parts" description="Find a controller and LEDs that work well together." href="/basics/compatible-hardware/" />
+  <LinkCard title="2. Wire and install" description="Connect three wires, then flash WLED from your browser." href="/basics/getting-started/" />
+  <LinkCard title="3. Meet the web UI" description="Choose colors, effects and palettes." href="/basics/web-ui/" />
+  <LinkCard title="4. Make it yours" description="Save presets, build playlists and split your strip into segments." href="/features/presets/" />
+</CardGrid>
+
+## Room to Grow
+
+<CardGrid>
+  <Card title="200+ effects" icon="star">
+    Classic animations, 2D graphics and [sound-reactive visuals](/advanced/audio-reactive/), all listed in the [effects overview](/features/effects/).
+  </Card>
+  <Card title="Strips to matrices" icon="rocket">
+    Run [multiple outputs](/features/multi-strip/), arrange [2D layouts](/advanced/mapping/) or drive [HUB75 panels](/advanced/HUB75/).
+  </Card>
+  <Card title="Works with your smart home" icon="puzzle">
+    Use it with Home Assistant, openHAB and [many other systems](/advanced/home-automation/), or sync [several lights](/interfaces/udp-notifier/).
+  </Card>
+  <Card title="Open to your ideas" icon="open-book">
+    Script it with the [JSON API](/interfaces/json-api/) or extend it with [usermods](/advanced/community-usermods/).
+  </Card>
+</CardGrid>
+
+See the [feature overview](/features/overview/) for the full list.
+
+## Join the Community
+
+<CardGrid>
+  <LinkCard title="Discord" description="Chat, get help and show off your build." href="https://discord.gg/QAh7wJHrRM" />
+  <LinkCard title="Forum" description="Ask questions and find answers." href="https://wled.discourse.group/" />
+  <LinkCard title="GitHub" description="Follow development or contribute." href="https://github.com/wled/WLED" />
+  <LinkCard title="Tutorials" description="Videos and guides made by the community." href="/basics/tutorials/" />
+</CardGrid>
+
+:::danger[Photosensitivity warning]
+If you are prone to photosensitive epilepsy, we recommend you do **not** use this software. If you still want to try, avoid strobe, lightning or noise modes and high effect speed settings.
+
+As per the EUPL license, no liability is assumed for any damage to you or any other person or equipment.
+:::

@@ -1,11 +1,8 @@
 ---
 title: Long Data lines
-hide:
-  # - navigation
-  # - toc
 ---
 
-# Long Data Line configurations
+## Long Data Line configurations
 
 Addressable LEDs are controlled over a data line(s) based on 5V TTL (Transistor-Transistor-Logic) signals.  Over long distances (> 5m) keeping those signals "clean" and well defined for the LED they're meant to drive can be difficult.  While there are many methods used to get good results over 10m and longer runs (in-line resistors, voltage boosters, sacrificial pixels, etc.) they are often problematic and unreliable.
 There is a method specifically designed to send high speed (~1Mhz) TTL data over long (10's to 100's of meter) distances: using a differential pair.
@@ -23,16 +20,14 @@ A TxRx pair can also be used in the middle of a run of LED's when the distance t
 
 The individual Tx and Rx units are fairly inexpensive and can found on Amazon or via Aliexpress usually for less than $2 USD each (try "RS485 TTL interface").
 
-# Examples wiring diagrams
+## Examples wiring diagrams
 
 Here are basic wiring diagrams for two of the more common TTL-RS485 boards generally found:
 
 RS485 board defaults to Tx mode:
 
-![Def_Tx_diag](../assets/images/content/Def_Tx_diag.jpg)
+![Def_Tx_diag](/assets/images/content/Def_Tx_diag.jpg)
 
 RS485 board defaults to RX (has extra safety components)
 
-![Auto_Tx_diag](../assets/images/content/Auto_Tx_diag.jpg)
-
-
+![Auto_Tx_diag](/assets/images/content/Auto_Tx_diag.jpg)

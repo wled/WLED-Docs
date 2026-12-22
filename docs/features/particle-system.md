@@ -69,4 +69,3 @@ Each effect uses different slider controls such as:
 - Wrap-around edges on/off
 
 The default slider settings were chosen such that the effect looks nice on many different setups but often can be optimized for a specific situation. A description of what each slider/checkmark does for each effect is described in the [WLED effects list](/features/effects).
-

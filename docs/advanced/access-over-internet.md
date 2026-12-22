@@ -1,23 +1,22 @@
 ---
 title: Accessing WLED over Internet
-hide:
-  # - navigation
-  # - toc
 ---
 
 WLED exposed to Internet safely with the help of a reverse proxy setup.
 This document describes the steps needed.
 
-!!! warning "Port Forwarding"
-    Under no circumstances port forward WLED instance to the public internet.
-    WLED does not support HTTPS or authentication, leading to a fundamentally insecure setup.
+:::caution[Port Forwarding]
+Under no circumstances port forward WLED instance to the public internet.
+WLED does not support HTTPS or authentication, leading to a fundamentally insecure setup.
+:::
 
-!!! tip "Consider VPN Tunneling"
-    If you only need access from a single device, such as your phone,
-    consider a point-to-point VPN tunnel instead. Configuring a tunnel
-    may require less configuration and maintenance than a HTTPS reverse proxy.
+:::tip[Consider VPN Tunneling]
+If you only need access from a single device, such as your phone,
+consider a point-to-point VPN tunnel instead. Configuring a tunnel
+may require less configuration and maintenance than a HTTPS reverse proxy.
+:::
 
-# Reverse proxy requirements
+## Reverse proxy requirements
 
 WLED does not implement access control, allowing anyone able to connect to it change configuration or even update firmware.
 For a safe access, **the reverse proxy MUST implement access control** to only allow trusted users to access WLED.
@@ -29,12 +28,12 @@ You need a server in your local network to perform the encryption and proxying.
 
 HTTPS is also needed for WLED's cross-site request protection to accept settings changes made through the proxy.
 
-# Cross-Site request protection
+## Cross-Site request protection
 
 From v16.1, WLED blocks requests from other websites that try to change sensitive settings.
 Without this protection, a malicious website you visit could send requests to your WLED device in the background, using your own browser on your home network.
 
-## What is protected
+### What is protected
 
 Requests from other websites are refused for:
 
@@ -44,7 +43,7 @@ Requests from other websites are refused for:
 
 Controlling the lights, presets and reading the state stay open, so integrations and other tools keep working.
 
-## Which addresses work
+### Which addresses work
 
 Settings changes made are accepted when you open WLED using:
 
@@ -55,12 +54,13 @@ Settings changes made are accepted when you open WLED using:
 
 Other tools on your local network (private IP addresses or the local names above) may also send changes to WLED.
 
-!!! warning "Public Domain Names Without HTTPS"
-    If you open WLED over plain HTTP using a public domain name, e.g. `http://lights.mydomain.example` (local "split DNS" names or an HTTP-only reverse proxy), WLED refuses settings changes, file uploads and updates.
-    This protects against "DNS rebinding", where a malicious website points its own domain name at your WLED device.
-    Use the IP address, a local name, or an HTTPS reverse proxy instead. Light control still works.
+:::caution[Public Domain Names Without HTTPS]
+If you open WLED over plain HTTP using a public domain name, e.g. `http://lights.mydomain.example` (local "split DNS" names or an HTTP-only reverse proxy), WLED refuses settings changes, file uploads and updates.
+This protects against "DNS rebinding", where a malicious website points its own domain name at your WLED device.
+Use the IP address, a local name, or an HTTPS reverse proxy instead. Light control still works.
+:::
 
-# Example
+## Example
 
 Assuming the following network setup, using Caddy as a reverse proxy:
 

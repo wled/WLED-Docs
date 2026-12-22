@@ -1,8 +1,5 @@
 ---
 title: Tutorials
-hide:
-  # - navigation
-  # - toc
 ---
 
 **Don't know yet how to solder? Unsure how to connect your LEDs safely? How to find the perfect power supply?**  

@@ -1,0 +1,19 @@
+/* WLED orange as accent color, everything else stays at the Starlight defaults */
+:root {
+  --sl-color-accent-low: #3a2400;
+  --sl-color-accent: #b36b00;
+  --sl-color-accent-high: #ffb340;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #ffe6bf;
+  --sl-color-accent: #a65b00;
+  --sl-color-accent-high: #5c3300;
+}
+
+/* The full-width hero must not cause horizontal scrolling */
+[data-has-hero] .main-frame {
+  overflow-x: clip;
+}
+[data-has-hero] .main-pane > main > .content-panel:first-of-type {
+  padding-top: 0;
+}

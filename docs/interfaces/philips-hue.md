@@ -1,14 +1,12 @@
 ---
 title: Philips Hue
-hide:
-  # - navigation
-  # - toc
 ---
 
 WLED can sync to your Philips hue lights.
 
-!!! info
-    This feature allows your WLED light to set it color to that of one of your Hue lights. It does NOT enable individual control of your WLED light from the hue app.
+:::note
+This feature allows your WLED light to set it color to that of one of your Hue lights. It does NOT enable individual control of your WLED light from the hue app.
+:::
 
 To activate it, please go to Sync settings, fill in the IP of your hue bridge. Also you need to fill in the numeric ID of the hue light you want to sync to.  
 Newer versions of the Hue app do not display light IDs in the "About" section of the app anymore, to find it, the app `Hue Config Viewer` is highly recommended.  

@@ -19,8 +19,9 @@ WLED ships with five built-in fonts. In v16.0, four of them were redrawn for imp
 | 4  | 9 px |
 | 5  | 12 px |
 
-!!! tip "Classic Pre-16.0 Fonts"
-    If you want the classic pre-16.0 fonts, a button in the PixelForge Scrolling Text tab lets you download "Classic WLED Fonts" as custom fonts. Make sure no additional custom fonts are installed, then enable the "Custom Font" checkbox.
+:::tip[Classic Pre-16.0 Fonts]
+If you want the classic pre-16.0 fonts, a button in the PixelForge Scrolling Text tab lets you download "Classic WLED Fonts" as custom fonts. Make sure no additional custom fonts are installed, then enable the "Custom Font" checkbox.
+:::
 
 ---
 
@@ -51,8 +52,9 @@ If no `.wbf` files are found on the filesystem, WLED falls back to the built-in 
 
 [WLED Font Factory](https://github.com/DedeHai/WLED-Tools/tree/main/WLED-FontFactory) is a web-based tool for creating `.wbf` font files. It is available in the PixelForge (button below the color picker)under "Other Tools".
 
-!!! info "Terminology"
-    A single symbol or letter in a font is also referred to as a "glyph" — a typographical character.
+:::note[Terminology]
+A single symbol or letter in a font is also referred to as a "glyph" — a typographical character.
+:::
 
 ### Workflow
 

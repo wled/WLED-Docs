@@ -6,22 +6,23 @@ This page is an index of usermods written by the WLED community. Entries are mai
 
 To help people find your usermod even before it appears here, tag your GitHub repository with the [`wled-usermod`](https://github.com/topics/wled-usermod) topic.
 
-!!! warning "Community content — use at your own risk"
-    The usermods listed below are created and maintained by community members, **not** the WLED development team.
-    **The WLED project does not review, test, endorse, or provide support for any of these modules.**
+:::caution[Community content — use at your own risk]
+The usermods listed below are created and maintained by community members, **not** the WLED development team.
+**The WLED project does not review, test, endorse, or provide support for any of these modules.**
 
-    Usermods are native C++ code compiled directly into your WLED firmware. A usermod runs with
-    **full, unrestricted access** to your device's hardware, network, and memory — there is no
-    sandbox or permission system to limit what it can do. Before installing a third-party build:
+Usermods are native C++ code compiled directly into your WLED firmware. A usermod runs with
+**full, unrestricted access** to your device's hardware, network, and memory — there is no
+sandbox or permission system to limit what it can do. Before installing a third-party build:
 
-    - **Read the source code** (or have someone you trust read it) before flashing.
-    - Be aware that a malicious or poorly written usermod could expose your network, **brick your
-      device**, or behave in ways its description does not mention.
-    - Only flash firmware from sources you trust. Prefer builds you compile yourself from
-      reviewed source code over pre-compiled binaries distributed by strangers.
+- **Read the source code** (or have someone you trust read it) before flashing.
+- Be aware that a malicious or poorly written usermod could expose your network, **brick your
+  device**, or behave in ways its description does not mention.
+- Only flash firmware from sources you trust. Prefer builds you compile yourself from
+  reviewed source code over pre-compiled binaries distributed by strangers.
 
-    The WLED project cannot verify the safety or quality of community usermods.
-    **You are solely responsible for any third-party code you choose to run on your devices.**
+The WLED project cannot verify the safety or quality of community usermods.
+**You are solely responsible for any third-party code you choose to run on your devices.**
+:::
 
 ## Index
 
@@ -74,4 +75,3 @@ For example:
 - [Other compatible choices](https://eupl.eu/1.2/en) include **GPLv2**, **GPLv3**, **LGPL v2.1/v3**, and **MPL 2.0**.
 
 This only matters when someone is distributing the firmware that includes your usermod. Building a usermod for your own device and keeping it private does not require publishing it.
-

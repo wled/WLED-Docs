@@ -2,7 +2,7 @@
 
 ## Repository Overview
 
-This is the official user documentation for [WLED](https://github.com/wled/WLED), published at [kno.wled.ge](https://kno.wled.ge) using [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+This is the official user documentation for [WLED](https://github.com/wled/WLED), published at [kno.wled.ge](https://kno.wled.ge) using [Starlight](https://starlight.astro.build/).
 
 All documentation is written in **English**. Contributors improve docs by editing Markdown files and submitting pull requests.
 
@@ -14,16 +14,20 @@ All documentation is written in **English**. Contributors improve docs by editin
 
 ```
 WLED-Docs/
-├── docs/                   # All documentation source files
-│   ├── index.md            # Landing page
-│   ├── assets/             # Images, stylesheets, JS, MkDocs overrides
-│   │   └── images/content/ # Preferred location for inline images
+├── docs/                   # All documentation pages (.md or .mdx)
+│   ├── index.mdx           # Landing page
 │   ├── basics/             # Getting started, installation, compatibility, FAQ
 │   ├── features/           # WLED feature pages (effects, segments, presets, etc.)
 │   ├── interfaces/         # API and protocol docs (JSON API, MQTT, E1.31, etc.)
 │   ├── advanced/           # Wiring, compilation, custom features, etc.
 │   └── about/              # Contributors, roadmap, privacy policy
-├── mkdocs.yml              # Site config, navigation, theme settings
+├── src/
+│   ├── components/         # Astro components (hero, footer, Akemi notes)
+│   ├── styles/custom.css   # Theme colors
+│   └── sidebar.mjs         # Navigation
+├── public/                 # Static files, served unchanged from the site root
+│   └── assets/images/content/ # Preferred location for inline images
+├── astro.config.mjs        # Site config and redirects
 └── README.md               # Contributor guide
 ```
 
@@ -64,50 +68,49 @@ Every documentation page must begin with a YAML front matter block:
 ```yaml
 ---
 title: Page Title
-hide:
-  # - navigation
-  # - toc
 ---
 ```
 
-- `title` is required and must match the nav entry in `mkdocs.yml`.
-- `navigation` and `toc` are commented out by default (i.e., both are shown). Only hide them when there is a clear design reason (e.g., the landing page hides both).
+- `title` is required and must match the entry in `src/sidebar.mjs`. It is shown as the page heading.
+- Add `tableOfContents: false` to hide the table of contents, only when there is a clear design reason.
+- Use `.md` for normal pages. Use `.mdx` only when the page needs components such as tabs. In `.mdx` files, escape literal `{`, `}` and `<` outside of code with a backslash.
 
 ---
 
 ## Navigation Registration
 
-Every new page **must** also be registered in the `nav:` section of `mkdocs.yml`. Pages not listed there will not appear in the site navigation.
+Every new page **must** also be registered in `src/sidebar.mjs`. Pages not listed there will not appear in the site navigation.
 
-```yaml
-nav:
-  - Section Name:
-    - Page Title: section/filename.md
+```js
+{ label: "Page Title", slug: "section/filename" },
 ```
 
-Indentation in `mkdocs.yml` is significant.
+When you rename or move a page, add a redirect from the old path in `astro.config.mjs`.
 
 ---
 
 ## Markdown Style
 
-- **Headings**: Use `##` for top-level sections within a page (`#` is optional, as it may conflict with the page title). Use `###` and `####` for sub-sections.
-- **Admonitions**: Use MkDocs Material admonitions (`!!! info`, `!!! tip`, `!!! warning`, `!!! danger`) for callouts. These are rendered as styled boxes on the site.
+- **Headings**: Use `##` for top-level sections within a page. Do not use `#`, the page title already is the top-level heading. Use `###` and `####` for sub-sections.
+- **Callouts**: Use Starlight asides: `:::note`, `:::tip`, `:::caution` and `:::danger`, with an optional title (`:::tip[Title]`) and a closing `:::`.
+- **Tabs**: Use the `<Tabs>` and `<TabItem label="...">` components (`.mdx` only).
+- **Akemi notes**: Use `<Akemi>Extra details.</Akemi>` for extra information that opens when the reader clicks Akemi (`.mdx` only). See `docs/interfaces/websocket.mdx`.
 - **Tables**: Use standard GFM pipe tables.
 - **Code blocks**: Use fenced code blocks with a language hint (e.g., ` ```yaml `).
 - **Bold/Italic**: Use `**bold**` for important terms. Use `_italic_` sparingly.
 - **Line breaks**: A trailing two-space line break (or `<br />`) is used to force a line break within a paragraph where needed.
-- **Internal links**: Use root-relative paths without the `.md` extension, e.g. `[Segments](/features/segments)`.
+- **Internal links**: Use root-relative paths without the file extension, e.g. `[Segments](/features/segments)`.
 - **External links**: Use standard Markdown link syntax. Prefer linking to stable, canonical URLs.
 
 ---
 
 ## Images
 
-- Store images in `docs/assets/images/content/` whenever possible. Avoid external image hosting — the external resource could disappear at any time.
-- Reference images using a path relative to the page or a root-relative path, e.g.:
+- Store images in `public/assets/images/content/` whenever possible. Avoid external image hosting — the external resource could disappear at any time.
+- Reference images using a root-relative path, without `public`. To set a size, use an `<img>` tag with a `width`:
   ```markdown
-  ![Alt text](../assets/images/content/my-image.png)
+  ![Alt text](/assets/images/content/my-image.png)
+  <img src="/assets/images/content/my-image.png" alt="Alt text" width="320" />
   ```
 - Animated GIFs hosted on `raw.githubusercontent.com/scottrbailey/WLED-Utils/` are used extensively in the Effects table and are acceptable for that page.
 
@@ -123,14 +126,14 @@ When reviewing a pull request, verify the following:
 - [ ] Content is accurate and consistent with the current WLED feature set. Validate WebUI descriptions against the Web Interface source code in https://github.com/wled/WLED/tree/main/wled00/data . Validate API descriptions (JSON, HTTP, MQTT) and feature descriptions against the related source code in https://github.com/wled/WLED/tree/main/wled00 .
 - [ ] No duplicate content — check whether similar information already exists on another page and cross-link instead.
 - [ ] Links are valid — no broken internal or external links.
-- [ ] Images are stored in `docs/assets/images/content/` (not external hosting) unless they are GIF previews from the known WLED-Utils repository.
+- [ ] Images are stored in `public/assets/images/content/` (not external hosting) unless they are GIF previews from the known WLED-Utils repository.
 
 ### Formatting
 
 - [ ] Front matter block (`---`) is present and includes a `title` field.
-- [ ] Page title in front matter matches the entry in `mkdocs.yml`.
+- [ ] Page title in front matter matches the entry in `src/sidebar.mjs`.
 - [ ] Heading hierarchy is correct (`##` → `###` → `####`, no skipping levels).
-- [ ] Admonitions use the correct type (`info`, `tip`, `warning`, `danger`) for the context.
+- [ ] Callouts use the correct type (`note`, `tip`, `caution`, `danger`) for the context.
 - [ ] Tables are properly formatted with pipe characters.
 - [ ] Code blocks use language identifiers.
 - [ ] No unintentional trailing whitespace (two trailing spaces are allowed for forced line breaks).
@@ -153,13 +156,13 @@ When reviewing a pull request, verify the following:
 
 ### Navigation
 
-- [ ] If a new page is added, it is registered in the `nav:` section of `mkdocs.yml` at the correct location and indentation level.
-- [ ] If a page is renamed or moved, the `nav:` entry and all internal links to it are updated.
+- [ ] If a new page is added, it is registered in `src/sidebar.mjs` at the correct location.
+- [ ] If a page is renamed or moved, the sidebar entry and all internal links to it are updated, and a redirect is added.
 
 ### Scope
 
 - [ ] Changes are limited to documentation. This repository does not contain WLED firmware code.
-- [ ] PR does not introduce changes to `mkdocs.yml` that alter unrelated pages or nav structure.
+- [ ] PR does not introduce changes to `src/sidebar.mjs` or `astro.config.mjs` that alter unrelated pages or nav structure.
 
 ---
 
@@ -167,25 +170,25 @@ When reviewing a pull request, verify the following:
 
 To preview the site locally before submitting:
 
-**Docker (recommended):**
+**Node.js** ([version 24](https://nodejs.org/) or newer):
+```bash
+npm ci
+npm run dev
+```
+
+**Docker:**
 ```bash
 docker build -t wled-docs .
-docker run --rm -it -p 8000:8000 -v ${PWD}:/docs wled-docs
+docker run --rm -it -p 4321:4321 -v ${PWD}/docs:/site/docs -v ${PWD}/src:/site/src -v ${PWD}/public:/site/public wled-docs
 ```
 
-**Python/pip:**
-```bash
-pip install mkdocs-material mkdocs-redirects
-mkdocs serve
-```
-
-Then visit <http://localhost:8000>.
+Then visit <http://localhost:4321>.
 
 ---
 
 ## Automated Deployment
 
-Merges to `main` trigger the GitHub Actions workflow (`.github/workflows/main.yml`), which builds the MkDocs site and deploys it to GitHub Pages automatically. There is no manual deployment step required.
+Merges to `main` trigger the GitHub Actions workflow (`.github/workflows/main.yml`), which builds the site with Astro and deploys it to GitHub Pages automatically. There is no manual deployment step required.
 
 
 ## General Guidelines

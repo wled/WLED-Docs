@@ -4,8 +4,9 @@ title: HUB75 Support
 
 WLED supports LED matrix panels using the HUB75 format. HUB75 support was added as an official mainline feature in **v16.0.0**, and dedicated `_HUB75` build variants are included in the standard release downloads.
 
-!!! tip "Use v16.0.1 or Newer"
-    16.0.1 landed a number of HUB75 fixes, including bug fixes for 4-scan and chained (multi-panel) panels, removal of the 64x64 limit on boards with PSRAM, and a fix for updating the pixel buffer after a matrix dimension change.
+:::tip[Use v16.0.1 or Newer]
+16.0.1 landed a number of HUB75 fixes, including bug fixes for 4-scan and chained (multi-panel) panels, removal of the 64x64 limit on boards with PSRAM, and a fix for updating the pixel buffer after a matrix dimension change.
+:::
 
 This support is supplied by the [ESP32-HUB75-MatrixPanel-DMA](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA?tab=readme-ov-file) library; see there for more details about supported hardware panels.
 
@@ -31,7 +32,7 @@ Only one HUB75 port is supported. To drive more than one panel, chain them: conn
 
 Boards on the default `ESP32-HUB75-MatrixPanel-DMA` pinout (such as the ESP32 Trinity) use the standard wiring shown below:
 
-![ESP32 to HUB75 wiring for the default pinout](../assets/images/content/hub75-esp32-wiring.png)
+![ESP32 to HUB75 wiring for the default pinout](/assets/images/content/hub75-esp32-wiring.png)
 
 WLED also includes several other pinouts, each selected at build time by a define: the SmartMatrix "forum" pinout (`ESP32_FORUM_PINOUT`), the [Seengreat](https://seengreat.com/wiki/186) S3 pinout (`SEENGREAT_V2_S3_PINOUT`), and the [Waveshare S3 pinout](https://docs.waveshare.com/ESP32-S3-RGB-Matrix) (`WAVESHARE_S3_PINOUT`). For a pinout that isn't built in, edit [`wled00/bus_manager.cpp`](https://github.com/wled/WLED/blob/8db3d7a82f307258c2a874a9c97e643adbcb3b64/wled00/bus_manager.cpp#L927) to add a new `#elif` block and define; setting HUB75 pins in the LED preferences is not possible at the moment. If you compile your own build, also add `-D WLED_ENABLE_HUB75MATRIX -D NO_GFX -D NO_CIE1931` to your `build_flags`.
 
@@ -58,8 +59,9 @@ A HUB75 display is one or more physical panels chained together. A single panel 
 
 Panels come in 2-scan or 4-scan variants. The single-panel rows are the only sizes one panel can be; the combined rows are examples, you can chain any number.
 
-!!! info "Chip Limits"
-    Without PSRAM (classic ESP32, or an S3 board such as the Huidu HD-WF2), keep the total at 64 x 64 for stability, as 128 x 64 is possible but may be unstable. The ESP32-C3, ESP32-C6 and ESP8266 do not support HUB75, and the ESP32-S2 works but is not recommended due to limited RAM.
+:::note[Chip Limits]
+Without PSRAM (classic ESP32, or an S3 board such as the Huidu HD-WF2), keep the total at 64 x 64 for stability, as 128 x 64 is possible but may be unstable. The ESP32-C3, ESP32-C6 and ESP8266 do not support HUB75, and the ESP32-S2 works but is not recommended due to limited RAM.
+:::
 
 ## Configuration
 
@@ -71,8 +73,9 @@ Set the LED output type to the `HUB75` option matching your panel's scan rate (c
 
 Then open **2D Configuration** and create a _single_ matrix with the total pixel size of the whole setup. A chain of two 32 x 32 panels is one `64 x 32` matrix; a 2 x 2 grid of 64 x 64 panels is one `128 x 128` matrix. Leave this as one flat panel: with HUB75 the physical arrangement is set by `rows x cols` on the LED output, not by the 2D panel layout. Reboot after changing any HUB75 option.
 
-!!! warning "Update Your Segment After Resizing"
-    If you resized an existing setup, update your segment to the new dimensions as well. An existing segment keeps its old bounds and will not cover the larger matrix until you resize it (or delete it, so WLED recreates a full-size one).
+:::caution[Update Your Segment After Resizing]
+If you resized an existing setup, update your segment to the new dimensions as well. An existing segment keeps its old bounds and will not cover the larger matrix until you resize it (or delete it, so WLED recreates a full-size one).
+:::
 
 Once the matrix is configured, see [Segments](/features/segments) and [LED Mapping](/advanced/mapping) for arranging effects, 2D segments, and custom pixel layouts on it.
 
@@ -80,7 +83,7 @@ Once the matrix is configured, see [Segments](/features/segments) and [LED Mappi
 
 A grid is still a single chain folded back on itself. For a 2 x 2 of 64 x 64 panels the data runs across the top row and then back across the bottom row, so the bottom two panels are physically mounted rotated 180°, otherwise the ribbon cables between the rows won't reach. This rotation is exactly what the `rows x cols` layout expects, so you don't configure it anywhere: with `2 x 2` set and the bottom row flipped, the image comes out upright with no further changes.
 
-![Rear of a 2 x 2 matrix of four 64 x 64 panels. The bottom row is mounted rotated 180° so the ribbon cables reach between the rows.](../assets/images/content/hub75-64x64-4-panel.jpg)
+![Rear of a 2 x 2 matrix of four 64 x 64 panels. The bottom row is mounted rotated 180° so the ribbon cables reach between the rows.](/assets/images/content/hub75-64x64-4-panel.jpg)
 
 *The frames in the photo are 3D-printed; the [printable files](https://www.printables.com/model/1361828-apollo-automation-m-1-led-matrix-stand-hub75) are on Printables.*
 

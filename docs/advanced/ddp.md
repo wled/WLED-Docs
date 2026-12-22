@@ -1,8 +1,5 @@
 ---
 title: Virtual LEDs via DDP/ArtNet
-hide:
-  # - navigation
-  # - toc
 ---
 
 ## Overview

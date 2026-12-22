@@ -1,8 +1,5 @@
 ---
 title: Web GUI Sitemap
-hide:
-  # - navigation
-  # - toc
 ---
 
 This is the sitemap of the module server.

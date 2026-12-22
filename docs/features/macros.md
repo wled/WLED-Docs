@@ -1,8 +1,5 @@
 ---
 title: Macros
-hide:
-  # - navigation
-  # - toc
 ---
 
 ## Macro Presets
@@ -24,8 +21,9 @@ WLED supports up to 250 presets. Use the preset ID to assign a macro preset to a
 
 For API command syntax and examples, see [Presets](/features/presets), [HTTP API](/interfaces/http-api), and [JSON API](/interfaces/json-api).
 
-!!! info
-    A preset can either save a light configuration or contain an API command. Use an API-command preset when you want the preset to act as a macro.
+:::note
+A preset can either save a light configuration or contain an API command. Use an API-command preset when you want the preset to act as a macro.
+:::
 
 ## Assign Macro Presets
 
@@ -96,8 +94,9 @@ The following button types are supported:
 * Touch buttons on supported ESP32 GPIO pins.
 * Analog buttons, including potentiometers and analog-input buttons.
 
-!!! warning
-    Some GPIO pins can prevent the ESP from booting when they are held LOW or HIGH. Check the hardware requirements for your board before you use a GPIO pin as a switch input.
+:::caution[Warning]
+Some GPIO pins can prevent the ESP from booting when they are held LOW or HIGH. Check the hardware requirements for your board before you use a GPIO pin as a switch input.
+:::
 
 For a momentary button, WLED detects the action _after you release_ the button. This delay lets WLED distinguish short, long, and double presses.
 
@@ -118,7 +117,7 @@ The desired macro preset is created, and then assigned to a short, long or doubl
 
 Like this:
 
-![image](../assets/images/content/macros-button-assignment.png)
+![image](/assets/images/content/macros-button-assignment.png)
 
 The "T=2" macro toggles power to the LEDs (in this case long press).
 The "FX=~" macro steps through the effects (in this case short press).
@@ -142,9 +141,10 @@ Set the **Short** and **Long** actions to `0`. Then set the **Double** action to
 
 Connect the potentiometer to 3.3 V and GND. Connect its output to A0, or to the ADC pin that you configure. Use a potentiometer of 10 kΩ or greater.
 
-!!! info "Do Not Use ESP32 ADC2 GPIO Pins for Analog Buttons"
-    On ESP8266, you can only have a single analog button on pin A0, the pin set in the settings UI is ignored.  
-    On ESP32, only ADC1 pins will work for analog input while WiFi is active (pins 32-39). ADC2 pins will not work.
+:::note[Do Not Use ESP32 ADC2 GPIO Pins for Analog Buttons]
+On ESP8266, you can only have a single analog button on pin A0, the pin set in the settings UI is ignored.  
+On ESP32, only ADC1 pins will work for analog input while WiFi is active (pins 32-39). ADC2 pins will not work.
+:::
 
 ### Global Brightness
 

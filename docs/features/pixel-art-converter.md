@@ -1,14 +1,12 @@
 ---
 title: Pixel Art Converter
-hide:
-  # - navigation
-  # - toc
 ---
 
 The Pixel Art Converter tool aims to make it easier to show pixel art on a LED matrix panel, by converting any image to 2D pixel art and sending it to the WLED device. The file types PNG, JPG, WEBP and GIF have been tested to work with the tool.
 
-!!! tip "Deprecated since WLED 16.0"
-    The more versatile [PixelForge Tool](/features/pixelforge) is recommended. Pixel Art Converter is deprecated as of v16.0.
+:::tip[Deprecated since WLED 16.0]
+The more versatile [PixelForge Tool](/features/pixelforge) is recommended. Pixel Art Converter is deprecated as of v16.0.
+:::
 
 ## Installation Approaches
 
@@ -26,18 +24,20 @@ There are three ways to install the pixel art converter:
 
 ### Approach 2: Include Pixart Converter In Build Files
 
-!!! warning "Compilation required"
-    Compiling WLED from the source code is required. Follow the instructions on [compiling WLED](../../advanced/compiling-wled) to do this.
+:::caution[Compilation required]
+Compiling WLED from the source code is required. Follow the instructions on [compiling WLED](/advanced/compiling-wled) to do this.
+:::
 
-1. Follow the instructions under [Making a custom environment](../../advanced/compiling-wled/#making-a-custom-environment) and set the flag `-D WLED_ENABLE_PIXART` under the line that starts with `build_flags =` in `platformio_override.ini`
+1. Follow the instructions under [Making a custom environment](/advanced/compiling-wled#making-a-custom-environment) and set the flag `-D WLED_ENABLE_PIXART` under the line that starts with `build_flags =` in `platformio_override.ini`
 2. Compile and flash the binary to the ESP board
-3. Power on board and connect via WiFi using the [default login](../../basics/getting-started/)
+3. Power on board and connect via WiFi using the [default login](/basics/getting-started)
 4. It is now time to [Setup the 2D Matrix](#setup-2d-matrix)
 
 ### Approach 3: WLED Editor Mode
 
-!!! note "Network connection"
-    A network connection is required to connect to the CDN, hosting the JS library [Ace](https://github.com/ajaxorg/ace), an embedded code editor.
+:::note[Network connection]
+A network connection is required to connect to the CDN, hosting the JS library [Ace](https://github.com/ajaxorg/ace), an embedded code editor.
+:::
 
 1. Download the `pixartmin.html` file from the [WLED-PixelArtConverter](https://github.com/werkstrom/WLED-PixelArtConverter/) repository
 2. Go to the URL `http://[device_ip_address]/edit`
@@ -53,8 +53,9 @@ There are three ways to install the pixel art converter:
 2. Set the option "Strip or panel" to `2D Matrix`
 3. Setup rest of the LED panel layout according to the specifics of your LED panel
 
-!!! tip "Serpentine option"
-    Setting the serpentine LED panel option incorrectly can lead to very confusing results that look almost correct but not quite. Enabling or Disabling the option depends on the characteristics of the 2D matrix
+:::tip[Serpentine option]
+Setting the serpentine LED panel option incorrectly can lead to very confusing results that look almost correct but not quite. Enabling or Disabling the option depends on the characteristics of the 2D matrix
+:::
 
 ## Usage
 
@@ -65,15 +66,16 @@ On the web page:
 1. Set the option "LED setup" to 2D matrix or serpentine accordingly.
 2. Select an image that should be shown on the matrix display
 
-    ![16x16 pixel happy Akemi](../assets/images/ui/akemi/043_16_cheerful.png)
+    ![16x16 pixel happy Akemi](/assets/images/ui/akemi/043_16_cheerful.png)
 
     This example uses a 16x16 pixel, happy version of the WLED mascot Akemi by [Aircoookie](https://github.com/Aircoookie/Akemi).
 
 3. A preview is displayed further down the web page.
 
-    !!! tip "Scaling option"
-        It can help to use the `Scale image`  option, depending on the image size used.
+    :::tip[Scaling option]
+    It can help to use the `Scale image`  option, depending on the image size used.
+    :::
 
-    ![Pixel Art Generator output preview](../assets/images/content/043_16_cheerful_pixart_output.png)
+    ![Pixel Art Generator output preview](/assets/images/content/043_16_cheerful_pixart_output.png)
 
 4. Click on "Send to device" to push the generated image to the WLED device.

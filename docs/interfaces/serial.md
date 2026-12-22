@@ -1,16 +1,14 @@
 ---
 title: Serial
-hide:
-  # - navigation
-  # - toc
 ---
 
 WLED supports multiple protocols over Serial.
 Serial is available via USB, and on most boards, GPIO1 for TX and GPIO3 for RX.
 
-!!! info "Pin usage limitation"
-    If GPIO3 is allocated (e.g. for LED output), all Serial functionality except debug output is unavailable.  
-    If GPIO1 is allocated, all Serial output is disabled, including the JSON API response, Improv, and tpm2 output.
+:::note[Pin usage limitation]
+If GPIO3 is allocated (e.g. for LED output), all Serial functionality except debug output is unavailable.  
+If GPIO1 is allocated, all Serial output is disabled, including the JSON API response, Improv, and tpm2 output.
+:::
 
 ### Adalight and tpm2
 

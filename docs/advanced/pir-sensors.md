@@ -1,8 +1,5 @@
 ---
 title: Using PIR Sensors
-hide:
-  # - navigation
-  # - toc
 ---
 
 ## Introduction
@@ -24,16 +21,16 @@ This sensor type has the following features:
 3. Poti for setting the holding time. If this is turned counterclockwise as far as it will go, the holding time is approx. 3…5 s. In the middle position it is approx. 100 s and in the end position clockwise approx. 200 s.
 
 4. Poti for adjusting the sensitivity. This is approx. 3 to 7 meters and is set lower if you turn the potentiometer clockwise.
-![](../assets/images/content/pir_sensor_hc_sr501.jpg)
+![](/assets/images/content/pir_sensor_hc_sr501.jpg)
 
 In WLED SW you have two options how the sensor can be used:
 
 ### Option 1: as a switch
 
 You set a button under “Config->”LED Preferences” so that you can set the GPIO used for the data signal and select “Switch”. Then, when movement is detected, LEDs are switched on and go out after a holding time without movement.
-![](../assets/images/content/pir_sensor_as_switch.jpg)
+![](/assets/images/content/pir_sensor_as_switch.jpg)
 
 ### Option 2: as a PIR sensor
 
 You can set two presets, one of which is activated when movement is detected, and the other when there is no more movement and the hold time has expired. This gives more flexibility to set what exactly should happen.
-![](../assets/images/content/pir_sensor_as_pir.jpg)
+![](/assets/images/content/pir_sensor_as_pir.jpg)

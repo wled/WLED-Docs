@@ -1,13 +1,10 @@
 ---
 title: Infrared
-hide:
-  # - navigation
-  # - toc
 ---
 
-
-!!! info "Version Info"
-    Since v0.13.0, infrared control for any IR remote compatible with your IR receiver with JSON remote.
+:::note[Version Info]
+Since v0.13.0, infrared control for any IR remote compatible with your IR receiver with JSON remote.
+:::
 
 A dedicated infrared receiver module is required.
 (KY-022 or TSOP38238 are confirmed to work and inexpensive)
@@ -28,63 +25,63 @@ http://[controller-ip]/edit. If you use the edit page to upload your config file
 LED remotes typically are not sold separately. But you can purchase with an RGB controller for $2-4 on AliExpress and $5-10 on Amazon. 
 When purchasing a remote, be sure that it is an infrared (IR) remote and not a radio (RF) remote as they are not supported at this time.
 
-[![44 key remote](44-key.png)](https://www.aliexpress.com/item/32714274390.html)
+[![44 key remote](/interfaces/json-ir/44-key.png)](https://www.aliexpress.com/item/32714274390.html)
 44-key white 
-[ir.json](44-key_ir.json)
+[ir.json](/interfaces/json-ir/44-key_ir.json)
 
-[![40 key blue remote](40-key-blue.png)](https://www.aliexpress.com/item/1005001873663294.html)
+[![40 key blue remote](/interfaces/json-ir/40-key-blue.png)](https://www.aliexpress.com/item/1005001873663294.html)
 40-key blue
-[ir.json](40-key-blue_ir.json)
+[ir.json](/interfaces/json-ir/40-key-blue_ir.json)
 
-![40 key black remote](40-key-black.png)
+![40 key black remote](/interfaces/json-ir/40-key-black.png)
 40-key black 
-[ir.json](40-key-black_ir.json)
+[ir.json](/interfaces/json-ir/40-key-black_ir.json)
 
-[![38 key remote](38-key.png)](https://www.aliexpress.com/item/1005002944086008.html)
-38-key [ir.json](38-key_ir.json) (Sold with WLED compatible SP511E controllers)
+[![38 key remote](/interfaces/json-ir/38-key.png)](https://www.aliexpress.com/item/1005002944086008.html)
+38-key [ir.json](/interfaces/json-ir/38-key_ir.json) (Sold with WLED compatible SP511E controllers)
 
-![32 key remote](32-key.png) 
-32-key [ir.json](32-key_ir.json) (commonly sold with fairy string lights)
+![32 key remote](/interfaces/json-ir/32-key.png) 
+32-key [ir.json](/interfaces/json-ir/32-key_ir.json) (commonly sold with fairy string lights)
 
-[![24 key white remote](24-key.png)](https://www.aliexpress.com/item/4001348058175.html)  
+[![24 key white remote](/interfaces/json-ir/24-key.png)](https://www.aliexpress.com/item/4001348058175.html)  
 24-key (very common, but buttons need repurposed to be very useful with WLED)  
-*    [ir.json v1](24-key_ir.json) gray buttons load presets 1-4  
-*    [ir.json v2](24-key-v2_ir.json) gray buttons cycle effects, palettes and change speed  
+*    [ir.json v1](/interfaces/json-ir/24-key_ir.json) gray buttons load presets 1-4  
+*    [ir.json v2](/interfaces/json-ir/24-key-v2_ir.json) gray buttons cycle effects, palettes and change speed  
 
-![24 key remote with green key bottom left](24-key_bottom_left_green.png)
-24-key remote with bottom left key being green [ir.json](24-key_bottom_left_green_ir.json)
+![24 key remote with green key bottom left](/interfaces/json-ir/24-key_bottom_left_green.png)
+24-key remote with bottom left key being green [ir.json](/interfaces/json-ir/24-key_bottom_left_green_ir.json)
 
-[![24 key grey remote](24-key-grey.png)](https://www.aliexpress.com/item/4000704528801.html)
+[![24 key grey remote](/interfaces/json-ir/24-key-grey.png)](https://www.aliexpress.com/item/4000704528801.html)
 24-key grey
-[ir.json](24-key-grey_ir.json)
+[ir.json](/interfaces/json-ir/24-key-grey_ir.json)
 
-![24-key-osram remote](24-key-osram.png)
+![24-key-osram remote](/interfaces/json-ir/24-key-osram.png)
 24-key OSRAM
-[ir.json osram](24-key-osram_ir.json) [OSRAM](https://www.lumimania.fr/led-stmivatelna-zarovka-rgbw-star-gu10-4-5w-230v-2700k-osram/) 
+[ir.json osram](/interfaces/json-ir/24-key-osram_ir.json) [OSRAM](https://www.lumimania.fr/led-stmivatelna-zarovka-rgbw-star-gu10-4-5w-230v-2700k-osram/) 
 
-![24 key music remote](24-key-v3.png)
+![24 key music remote](/interfaces/json-ir/24-key-v3.png)
 24-key music
-[ir.json v3](24-key-v3_ir.json)
+[ir.json v3](/interfaces/json-ir/24-key-v3_ir.json)
 
-![24-key-v4](24-key-v4.png)
+![24-key-v4](/interfaces/json-ir/24-key-v4.png)
 24-key remote with music buttons
-[ir.json v4](24-key-v4_ir.json)
+[ir.json v4](/interfaces/json-ir/24-key-v4_ir.json)
 
-[![21 key remote](21-key.png)](https://www.aliexpress.com/item/1005001319234216.html)
+[![21 key remote](/interfaces/json-ir/21-key.png)](https://www.aliexpress.com/item/1005001319234216.html)
 21-key
-[ir.json](21-key_ir.json)
+[ir.json](/interfaces/json-ir/21-key_ir.json)
 
 ![image](https://user-images.githubusercontent.com/59397047/180650647-982701e9-55a6-43d5-8573-47e249a03ae0.png)
 18-Key Silver
-[ir.json](18-key-ir.json)
+[ir.json](/interfaces/json-ir/18-key-ir.json)
 
-[![6 key remote](6-key.png)](https://www.aliexpress.com/item/33014078844.html)
+[![6 key remote](/interfaces/json-ir/6-key.png)](https://www.aliexpress.com/item/33014078844.html)
 6-key
-[ir.json](6-key_ir.json)
+[ir.json](/interfaces/json-ir/6-key_ir.json)
 
-![Apple Remote V2](apple-v2.png)
+![Apple Remote V2](/interfaces/json-ir/apple-v2.png)
 Apple Remote V2
-[ir.json](apple-v2_ir.json)
+[ir.json](/interfaces/json-ir/apple-v2_ir.json)
 
 ### Editing ir.json
 First see if a JSON file already exists for your remote. If not, see if there is a JSON file for a remote with 

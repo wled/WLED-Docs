@@ -1,3 +1,8 @@
-# Local preview image: mkdocs-material plus the plugins used in mkdocs.yml
-FROM squidfunk/mkdocs-material:9.8.2
-RUN pip install --no-cache-dir mkdocs-redirects==1.2.3
+# Local preview image; docs/, src/ and public/ are mounted at runtime
+FROM node:24-slim
+WORKDIR /site
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY astro.config.mjs tsconfig.json ./
+EXPOSE 4321
+CMD ["npm", "run", "dev", "--", "--host"]

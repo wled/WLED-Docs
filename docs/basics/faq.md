@@ -1,11 +1,10 @@
 ---
 title: FAQ
-hide:
-  # - navigation
-  # - toc
 ---
-!!! tip ""
-    This page will continually get updated with questions often asked.
+
+:::tip
+This page will continually get updated with questions often asked.
+:::
 
 ## Contents
 
@@ -286,9 +285,10 @@ This will be improved in a future release, so that you will be able to save mult
 
 ## Bundling WLED with custom hardware (License)
 
-!!! warning "Consult a Lawyer"
-    This FAQ provides a plain-language summary to help you understand the practical intent of the license. It is *not* legal advice.
-    If you are building a commercial product, consulting a lawyer familiar with open-source licensing is always a good idea.
+:::caution[Consult a Lawyer]
+This FAQ provides a plain-language summary to help you understand the practical intent of the license. It is *not* legal advice.
+If you are building a commercial product, consulting a lawyer familiar with open-source licensing is always a good idea.
+:::
 
 WLED is licensed under the European Union Public Licence v1.2 (EUPL-1.2), which is a copyleft ("share-alike") software/firmware license.
 

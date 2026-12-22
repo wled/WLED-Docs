@@ -4,57 +4,59 @@ The official documentation page for the WLED project!
 [To live page](https://kno.wled.ge)
   
 Community improvements are encouraged! Just click the little pencil mark on the page you'd like to change and submit a pull request.  
-If you'd like to do more advanced changes (e.g. adding a page), the [Material for MkDocs documentation](https://squidfunk.github.io/mkdocs-material/getting-started/) is very helpful.
+If you'd like to do more advanced changes (e.g. adding a page), the [Starlight documentation](https://starlight.astro.build/) is very helpful.
 
 ### Images
 
-If possible, it is preferable to store image content within this repository at `/docs/assets/images/content`. With external links, there is always a chance that the resource is deleted accidentally by the external hoster.
+If possible, it is preferable to store image content within this repository at `/public/assets/images/content`. With external links, there is always a chance that the resource is deleted accidentally by the external hoster.
 
 ### How to add a new page
 
-Let’s consider an example. Let’s imagine we want to add a page called `Top 5 mistakes` in section `Basics` after the `Getting Started` page. This page already exists, so you can already see the results in WLED Docs, but let’s imagine the page is not there and we will go over the steps needed to add it:
+Let's say you want to add a page called `My New Page` to the `Basics` section.
 
-  1. Create a file that should contain the documentation. As we want to place the new page in section `Basics` it makes sense to put this file in subfolder `docs/basics/`. In our example we call the file `top5_mistakes.md`. You can use another .md file as an example. Important is to have the following few lines at the beginning of the file:
+  1. Create the file `docs/basics/my-new-page.md`. You can use another `.md` file as an example. It must start with these lines:
      ```
      ---
-     title: TOP 5 mistakes
-     hide:
-       # - navigation
-       # - toc
+     title: My New Page
      ---
      ```
-     Don’t forget to adapt the title.
 
-  2. Edit `mkdocs.yml` file. Take care that indentations play an important role in .yml files. Go to `nav:` section in this file and add a new line after the line `- Getting Started: basics/getting-started.md` as we want to add a new page after the `Getting Started` page. The new line must have the same indentation as the previous line and the content is `- Top 5 mistakes: basics/top5_mistakes.md`. By this we say that the new page must be called `Top 5 mistakes` and its content is in the file `top5_mistakes.md` we created before in subfolder `basics`.
+  2. Open `src/sidebar.mjs` and add a line where the page should show up in the menu:
+     ```js
+     { label: "My New Page", slug: "basics/my-new-page" },
+     ```
 
-That's it!
+That's it! The page is now available at `/basics/my-new-page/`.
 
 ### How to add a new section
 
-It is even easier. Take a look at `nav:` section in `mkdoks.yml` file. To add a new section you just have to add a new line at a position where the new section must be. Then write a section name like this: `- Compatibility:`. TAKE CARE on indentations! After this line you can then add new pages as described above.
+Add a group to `src/sidebar.mjs` and list its pages in `items`:
 
-### How to test the representation of the documentation in web locally (on Windows, MAC OS X or Linux)
+```js
+{
+  label: "My Section",
+  items: [
+    { label: "My New Page", slug: "basics/my-new-page" },
+  ],
+},
+```
 
-The easiest way to preview the documentation locally is with Docker, but you can also do it by installing mkdocs-material with Python. We'll outline both options below. In either case, you'll need a local copy of this repository to work with (either via `git clone https://github.com/Aircoookie/WLED-Docs` or by downloading the sources).
+### How to preview the documentation locally
 
-#### Run Locally with Docker
+You'll need a local copy of this repository (via `git clone https://github.com/wled/WLED-Docs` or by downloading the sources). Then use one of these options from the `WLED-Docs` folder:
 
-You must have [Docker](https://www.docker.com/products/docker-desktop/) installed. From a terminal in the `WLED-Docs` folder, build the preview image once (it adds the `mkdocs-redirects` plugin to the official mkdocs-material image):
+**Node.js** ([version 24](https://nodejs.org/) or newer):
+```bash
+npm ci
+npm run dev
+```
 
+**Docker:**
 ```bash
 docker build -t wled-docs .
+docker run --rm -it -p 4321:4321 -v ${PWD}/docs:/site/docs -v ${PWD}/src:/site/src -v ${PWD}/public:/site/public wled-docs
 ```
 
-Then start the preview:
+Then visit <http://localhost:4321>.
 
-```bash
-docker run --rm -it -p 8000:8000 -v ${PWD}:/docs wled-docs
-```
-
-The docker container builds and serves the site. You can see it at <http://localhost:8000>. Use <kbd>Ctrl-C</kbd> to stop the server. See the [mkdocs-material documentation](https://squidfunk.github.io/mkdocs-material/creating-your-site/#previewing-as-you-write) for more info.
-
-#### Run Locally with mkdocs
-
-1. You must have [Python](https://www.python.org/) installed.
-2. Building the docs requires [mkdocs-material](https://squidfunk.github.io/mkdocs-material/getting-started/) and [mkdocs-redirects](https://github.com/mkdocs/mkdocs-redirects). Install both with pip (`pip install mkdocs-material mkdocs-redirects`) or [pipx](https://github.com/pypa/pipx).
-3. From the `WLED-Docs` directory, run `mkdocs serve`. This will build the site and serve it. View the site at <http://localhost:8000>.
+The page reloads when you save a change. Use <kbd>Ctrl-C</kbd> to stop the server. Search only works in the full build: run `npm run build`, then `npm run preview`.

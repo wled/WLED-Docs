@@ -1,14 +1,12 @@
 ---
 title: Custom Features
-hide:
-  # - navigation
-  # - toc
 ---
 
 This page covers how to add custom functionality to WLED, either through usermods or by modifying the source directly.
 
-!!! tip "New to building WLED?"
-    See [Compiling WLED](/advanced/compiling-wled) first to get your build environment set up.
+:::tip[New to building WLED?]
+See [Compiling WLED](/advanced/compiling-wled) first to get your build environment set up.
+:::
 
 ## Usermods
 
@@ -16,8 +14,9 @@ Usermods are self-contained modules you can add to a WLED build without touching
 
 ### Enabling usermods
 
-!!! info "Since WLED 16"
-    The `custom_usermods` option replaced the old `usermods_list.cpp` approach. Each usermod now self-registers using the `REGISTER_USERMOD()` macro and declares its own dependencies in a `library.json`.
+:::note[Since WLED 16]
+The `custom_usermods` option replaced the old `usermods_list.cpp` approach. Each usermod now self-registers using the `REGISTER_USERMOD()` macro and declares its own dependencies in a `library.json`.
+:::
 
 Add a `custom_usermods` entry to the relevant environment section in your `platformio_override.ini`:
 
@@ -218,8 +217,9 @@ See [effect metadata](/interfaces/json-api/#effect-metadata) for the format of t
 
 ### Legacy v1 usermod (usermod.cpp)
 
-!!! warning "Legacy"
-    The v1 approach (`usermod.cpp`) predates the module system and only allows a single usermod per build. Use the v2 class-based approach above for new projects.
+:::caution[Legacy]
+The v1 approach (`usermod.cpp`) predates the module system and only allows a single usermod per build. Use the v2 class-based approach above for new projects.
+:::
 
 `wled00/usermod.cpp` contains three stub functions you can fill in:
 

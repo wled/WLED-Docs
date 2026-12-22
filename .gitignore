@@ -1,3 +1,5 @@
 .DS_Store
-site/
+node_modules/
+dist/
+.astro/
 .vscode/settings.json

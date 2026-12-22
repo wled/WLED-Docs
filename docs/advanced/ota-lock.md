@@ -1,8 +1,5 @@
 ---
 title: OTA Lock
-hide:
-  # - navigation
-  # - toc
 ---
 
 WLED security model is based on assumption that it is run on a trusted network, and in most cases, anyone having a network access to a WLED device has permissions for any operation.

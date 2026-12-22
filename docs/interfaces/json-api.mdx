@@ -1,9 +1,8 @@
 ---
 title: JSON API
-hide:
-  # - navigation
-  # - toc
 ---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
 
 WLED implements a powerful JSON API over HTTP.  
 It is accessible using the `/json` subpage.
@@ -33,11 +32,12 @@ The response consists of four objects:
 
 You may also obtain those objects individually using the URLs `/json/state` `/json/info` `/json/eff`, and `/json/pal`.
 
-!!! info "Reserved effect IDs"
-    In WLED versions 0.14+, some effects are unsupported in certain builds (e.g. some audio reactive effects may only work on ESP32).
-    In order for each effect to have an unique ID on all devices, having unsupported ones in between supported ones is possible.
-    If called, these will fallback to the Solid effect, in the effects list they have the name `RSVD` or `-`.
-    To improve user experience, it is recommended to remove effects with the names `RSVD` or `-` form the UI effect selection.
+:::note[Reserved effect IDs]
+In WLED versions 0.14+, some effects are unsupported in certain builds (e.g. some audio reactive effects may only work on ESP32).
+In order for each effect to have an unique ID on all devices, having unsupported ones in between supported ones is possible.
+If called, these will fallback to the Solid effect, in the effects list they have the name `RSVD` or `-`.
+To improve user experience, it is recommended to remove effects with the names `RSVD` or `-` form the UI effect selection.
+:::
 
 ## Client libraries
 
@@ -52,9 +52,10 @@ Sending a POST request to `/json/state` or `/json` with (parts of) the state obj
 Example: `{"on":true,"bri":255}` sets the brightness to maximum. `{"seg":[{"col":[[0,255,200]]}]}` sets the color of the first segment to teal.
 `{"seg":[{"id":X,"on":"t"}]}` and replacing X with the desired segment ID will toggle on or off that segment.
 
-!!! tldr "CURL example"
-    This will toggle on and off and return the new state:
-    `curl -X POST "http://[WLED-IP]/json/state" -d '{"on":"t","v":true}' -H "Content-Type: application/json"`
+:::note[CURL example]
+This will toggle on and off and return the new state:
+`curl -X POST "http://[WLED-IP]/json/state" -d '{"on":"t","v":true}' -H "Content-Type: application/json"`
+:::
 
 Sample JSON API response:
 
@@ -266,7 +267,7 @@ ndc | -1 to 255 | Number of other WLED devices discovered on the network. -1 if 
 arch | string | Name of the platform.
 core | string | Version of the underlying (Arduino core) SDK.
 lwip | 0, 1, or 2 | Version of LwIP. 1 or 2 on ESP8266, 0 (does not apply) on ESP32. _Deprecated_
-freeheap | uint32 | Bytes of heap memory (RAM) currently available. Problematic if <`10k`.
+freeheap | uint32 | Bytes of heap memory (RAM) currently available. Problematic if \<`10k`.
 uptime | uint32 | Time since the last boot/reset in seconds.
 opt | uint16 | Used for debugging purposes only.
 brand | string | The producer/vendor of the light. Always `WLED` for standard installations.
@@ -315,17 +316,19 @@ To set a large number of colors, send multiple api calls of 256 colors at a time
 
 Do not make several calls in parallel, that is not optimal for the device. Instead make your call in sequence, where each call waits for the previous to complete before making a new one. How this is done depends on your choice of tool, but with CURL you queue your commands by separating then with ` && `, i.e. `CURL [command 1] && CURL [command 2] && CURL [command 3]`.
 
-!!! tip "Command Buffer Size"
-    If you are trying to set many LEDs and it fails to work, you can check your request [here](https://arduinojson.org/v6/assistant) for length.
-    Select ESP32 and Deserialize. If the required buffer size is above 10K for ESP8266 and 24K for ESP32, please split it into multiple sequential requests and consider using the Hex string syntax.
+:::tip[Command Buffer Size]
+If you are trying to set many LEDs and it fails to work, you can check your request [here](https://arduinojson.org/v6/assistant) for length.
+Select ESP32 and Deserialize. If the required buffer size is above 10K for ESP8266 and 24K for ESP32, please split it into multiple sequential requests and consider using the Hex string syntax.
+:::
 
 Keep in mind that the LED indices are segment-based, so LED 0 is the first LED of the segment, not of the entire strip.
 Segment features, including Grouping, Spacing, Mirroring and Reverse are functional.
 
 Matrices are handled as a non-serpentine layout.
 
-!!! info "Brightness Interaction"
-    For your colors to apply correctly, make sure the desired brightness is set beforehand. Turning on the LEDs from an off state and setting individual LEDs in the same JSON request will _not_ work!
+:::note[Brightness Interaction]
+For your colors to apply correctly, make sure the desired brightness is set beforehand. Turning on the LEDs from an off state and setting individual LEDs in the same JSON request will _not_ work!
+:::
 
 ### Palettes
 
@@ -337,19 +340,25 @@ WLED has three types of palettes:
 
 Palette IDs, as used in the segment `pal` parameter, are assigned differently depending on the firmware version.
 
-=== "WLED 16.0.0 and Later"
+<Tabs>
+<TabItem label="WLED 16.0.0 and Later">
 
-    IDs are allocated in fixed ranges, so an ID always refers to the same palette type:
+IDs are allocated in fixed ranges, so an ID always refers to the same palette type:
 
-    | Palette type | ID range | Allocation
-    | --- | --- | --- |
-    | Built-in | 0 to 71 | Fixed IDs.
-    | Custom | 72 to 200 | Counts downward: the first custom palette is ID 200, the second is 199. The device's limit is reported in `info.cpalmax` (129 on ESP32, 10 on ESP8266).
-    | Usermod | 201 to 255 | Counts downward: the first usermod palette is ID 255, the second is 254. Up to 55 slots.
+| Palette type | ID range | Allocation
+| --- | --- | --- |
+| Built-in | 0 to 71 | Fixed IDs.
+| Custom | 72 to 200 | Counts downward: the first custom palette is ID 200, the second is 199. The device's limit is reported in `info.cpalmax` (129 on ESP32, 10 on ESP8266).
+| Usermod | 201 to 255 | Counts downward: the first usermod palette is ID 255, the second is 254. Up to 55 slots.
 
-=== "Before WLED 16.0.0"
+</TabItem>
 
-    Built-in palette IDs start at 0. Custom palettes count downward from ID 255: the first custom palette is ID 255, the second is 254, up to 10 palettes. `info.palcount` includes both types, so the built-in IDs end at `palcount - cpalcount - 1`.
+<TabItem label="Before WLED 16.0.0">
+
+Built-in palette IDs start at 0. Custom palettes count downward from ID 255: the first custom palette is ID 255, the second is 254, up to 10 palettes. `info.palcount` includes both types, so the built-in IDs end at `palcount - cpalcount - 1`.
+
+</TabItem>
+</Tabs>
 
 #### Palette Names
 
@@ -459,10 +468,11 @@ CCT support is indicated by `info.leds.cct` being `true`, in which case you can 
 
 ### Effect metadata
 
-!!! tip "Why effect metadata?"
-    Prior to 0.14, user interfaces showed Speed and Intensity slider, palette controls, and all three color slots regardless of the effect selected.
-    This may cause confusion to the user because controls are displayed that have no immediate effect in the current configuration.
-    Effect metadata allows you to dynamically hide certain controls, so that the user only sees controls actually utilized by the selected effect mode.
+:::tip[Why effect metadata?]
+Prior to 0.14, user interfaces showed Speed and Intensity slider, palette controls, and all three color slots regardless of the effect selected.
+This may cause confusion to the user because controls are displayed that have no immediate effect in the current configuration.
+Effect metadata allows you to dynamically hide certain controls, so that the user only sees controls actually utilized by the selected effect mode.
+:::
 
 Starting with WLED 0.14, effect metadata is available under the `/json/fxdata` URL.  
 This returns an array of strings with `info.fxcount` entries.
@@ -557,8 +567,9 @@ If no default is specified for a given parameter, it retains the current value.
 
 ## Sensors
 
-!!! warning
-    This section about the Sensor API is a DRAFT specification. It is not yet implemented and subject to change.
+:::caution[Warning]
+This section about the Sensor API is a DRAFT specification. It is not yet implemented and subject to change.
+:::
 
 Various types of sensors (e.g. for Temperature, light intensity, PIR) may be added to WLED via usermods.
 To allow read access to sensor data via the JSON API in a standardized way, the `info.sensor` array is used.

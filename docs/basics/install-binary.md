@@ -1,25 +1,25 @@
 ---
 title: Install WLED Binary
-hide:
-  # - navigation
-  # - toc
 ---
 
 ### Flashing method 1: WLED web installer
 
-!!! tip
-    This is by far the easiest and fastest way to get WLED up and running!
+:::tip
+This is by far the easiest and fastest way to get WLED up and running!
+:::
 
 Make sure you are running a desktop version of Chrome, Edge, Opera, or Firefox 151 or newer, and head over to the [WLED installer site](https://install.wled.me)! Safari cannot be used, as it does not support the browser feature the installer needs to talk to your board.
 This installer is not yet available for ESPs with flash chips smaller than 4MB (e.g. ESP01)
 
-!!! tip
-    In case you want to flash WLED with audioreactive usermod: 
-    Several users reported that this alternative, unofficial installer site may work better: [https://wled-install.github.io/](https://wled-install.github.io/).
-    After using the standard WLED installer, microphone hardware sometimes cannot be initialized properly by WLED.
+:::tip
+In case you want to flash WLED with audioreactive usermod: 
+Several users reported that this alternative, unofficial installer site may work better: [https://wled-install.github.io/](https://wled-install.github.io/).
+After using the standard WLED installer, microphone hardware sometimes cannot be initialized properly by WLED.
+:::
 
-!!! tip
-    If your serial port is listed on linux ('ttyUSB0 CP2102' or similar) but you are unable to open it, make sure you give yourself permission to use that device, for example by adding your user to the group that has access to the tty port.
+:::tip
+If your serial port is listed on linux ('ttyUSB0 CP2102' or similar) but you are unable to open it, make sure you give yourself permission to use that device, for example by adding your user to the group that has access to the tty port.
+:::
 
 ### Flashing method 2: esptool
 
@@ -61,10 +61,11 @@ If you have a MagicHome controller, here is a [good video tutorial](https://www.
 
 ### ESP8266 Flashing method 3: [ESP Home Flasher](https://github.com/esphome/esphome-flasher/releases) tool
 
-!!! warning
-    Don't use ESP Home Flasher for ESP32 boards.   
-    On ESP32, ESP Home Flasher will make the filesystem very small (61kB), which leads to issues making presets. 
-    Please consider using [WLED ESP Flasher](/basics/install-wled-flasher), or the web installer or esptool.
+:::caution[Warning]
+Don't use ESP Home Flasher for ESP32 boards.   
+On ESP32, ESP Home Flasher will make the filesystem very small (61kB), which leads to issues making presets. 
+Please consider using [WLED ESP Flasher](/basics/install-wled-flasher), or the web installer or esptool.
+:::
 
 This is a GUI-based tool recommended by some users as easier to use than esptool.
 For some boards, you might have to press some buttons after uploading:
@@ -73,9 +74,9 @@ For some boards, you might have to press some buttons after uploading:
 If running Windows, you need a driver from here: <https://www.wemos.cc/en/latest/ch340_driver.html> before your computer will show the COM port in ESPhome Flasher. With a Wemos D1 mini you do not need to hold down the reset button while flashing.
 
 
-!!! tip
-    For ESP32 boards, you can use this [WLED ESP Flasher](/basics/install-wled-flasher) instead of ESP Home Flasher.
-
+:::tip
+For ESP32 boards, you can use this [WLED ESP Flasher](/basics/install-wled-flasher) instead of ESP Home Flasher.
+:::
 
 ### Flashing method 4: OTA update
 

@@ -1,18 +1,15 @@
 ---
 title: MQTT
-hide:
-  # - navigation
-  # - toc
 ---
-
 
 WLED can connect to an MQTT broker for smart home control.
 Connection to both domains and IP servers is supported on port 1883.
 
 Starting in v16.0.0, WLED supports **mDNS broker discovery**: if you enter an `.local` hostname as the MQTT server address, WLED will resolve it via mDNS. This lets you use a local broker without knowing its static IP address.
 
-!!! warning "MQTT Connections Are Not Secure"
-    Secure connections are not currently supported. I recommend only connecting to local MQTT brokers.
+:::caution[MQTT Connections Are Not Secure]
+Secure connections are not currently supported. I recommend only connecting to local MQTT brokers.
+:::
 
 WLED will subscribe to up to six topics to change the state of the lights.
 
@@ -54,5 +51,6 @@ If you have set up buttons and/or PIR sensors and checked the "Publish on button
 - **[mqttDeviceTopic]/motion/[ButtonNumber]**
   -> Contains the status of the motion sensor assigned to [ButtonNumber] as on or off
 
-!!! warning "Attention"
-    The maximum length of an MQTT message for WLED is only limited by free RAM.
+:::caution[Attention]
+The maximum length of an MQTT message for WLED is only limited by free RAM.
+:::

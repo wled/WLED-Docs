@@ -1,14 +1,12 @@
 ---
 title: DMX Input
-hide:
-  # - navigation
-  # - toc
 ---
 
 ## DMX Input
 
-!!! info "Version Info"
-    As of version v16.0 supports DMX input via MAX485. This is great when ArtNet or e1.31/sACN over WIFI is not suitable 
+:::note[Version Info]
+As of version v16.0 supports DMX input via MAX485. This is great when ArtNet or e1.31/sACN over WIFI is not suitable 
+:::
 
 ### Features and Limitations
 

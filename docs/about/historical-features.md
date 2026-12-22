@@ -1,8 +1,5 @@
 ---
 title: Historical Features
-hide:
-  # - navigation
-  # - toc
 ---
 
 This page documents features from WLED versions prior to 0.14 that are no longer present in current builds. It is preserved here for historical reference only.
@@ -60,8 +57,9 @@ The following HTTP API parameters and JSON API keys are not available in current
 
 ## ARLS (audio-reactive-led-strip v1) Setup
 
-!!! warning
-    This integration is based on the unmaintained [audio-reactive-led-strip](https://github.com/scottlawsonbc/audio-reactive-led-strip) library and the v1 UDP Realtime protocol. Current WLED audio-reactive capabilities use the dedicated [Audio Reactive usermod](https://github.com/wled/WLED/tree/main/usermods/audioreactive) instead.
+:::caution[Warning]
+This integration is based on the unmaintained [audio-reactive-led-strip](https://github.com/scottlawsonbc/audio-reactive-led-strip) library and the v1 UDP Realtime protocol. Current WLED audio-reactive capabilities use the dedicated [Audio Reactive usermod](https://github.com/wled/WLED/tree/main/usermods/audioreactive) instead.
+:::
 
 1. Download [audio-reactive-led-strip](https://github.com/scottlawsonbc/audio-reactive-led-strip) and follow its installation instructions. You can also use [this fork](https://github.com/Aircoookie/audio-reactive-led-strip) (in that case, skip step 2).
 2. Insert the following code in `led.py` after line 66:

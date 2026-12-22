@@ -12,8 +12,8 @@ At a glance, the docs should be:
 
 Formatting essentials:
 
-- Use Material admonitions (`!!! info`, `!!! tip`, `!!! warning`, `!!! danger`) for callouts.
-- Store images in `docs/assets/images/content/`, never on external hosts.
-- Use root-relative internal links without the `.md` extension, e.g. `[Segments](/features/segments)`.
+- Use Starlight asides (`:::note`, `:::tip`, `:::caution`, `:::danger`) for callouts.
+- Store images in `public/assets/images/content/`, never on external hosts.
+- Use root-relative internal links without the file extension, e.g. `[Segments](/features/segments)`.
 
 For the full ruleset and the PR review checklist, see **[AGENTS.md](AGENTS.md#markdown-style)**.

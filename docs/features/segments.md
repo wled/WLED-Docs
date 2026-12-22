@@ -1,8 +1,5 @@
 ---
 title: Segments
-hide:
-  # - navigation
-  # - toc
 ---
 
 This feature allows you to set different zones on the LED strip, each running a different effect or color.
@@ -14,8 +11,9 @@ There is one _main segment_, Segment 0 by default. This segment has a few import
 - Color transitions only work on the main segment
 - The main segment's color is the one that will be reported to HTTP and MQTT APIs
 
-!!! tip
-    If you divide your strip into two segments, reverse the second one and select both, you can achieve very nice symmetrical effects!
+:::tip
+If you divide your strip into two segments, reverse the second one and select both, you can achieve very nice symmetrical effects!
+:::
 
 Segment 0 has a Start LED of 0 and a Stop LED equal to the LED Count you defined in Configuration, LED Preferences. _The Stop LED is **not** included in the Segment._ The number of supported segments depends on the hardware: 16 on ESP8266, and 32 on ESP32 (up to 64 with PSRAM).
 
@@ -64,7 +62,7 @@ Grouping and Spacing can be combined to create many different custom LED layouts
 ## Interleaving
 This is an easy way to get a repeating pattern of colors using one segment per color.
 
-![](../assets/images/content/segments-interleave.png)
+![](/assets/images/content/segments-interleave.png)
 
 ## Offset in a segment
 By default effects start in the first LED in the segment and finish in the last one. If the offset parameter in a segment is used, the effect start will be moved by the number of positions entered. It will continue to the last LED and then finish with the initial positions that were skipped.

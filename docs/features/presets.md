@@ -1,8 +1,5 @@
 ---
 title: Presets
-hide:
-  # - navigation
-  # - toc
 ---
 
 Presets can be used to save your favorite light configurations to apply later!
@@ -50,7 +47,7 @@ This accepts any HTTP or JSON API command! (only visible if the current state ch
 It replaces the previous macro functionality.  
 If you know your JSON, you can even create playlists of other presets!
 
-![Preset API Example](../assets/images/content/preset_api_example.jpg)
+![Preset API Example](/assets/images/content/preset_api_example.jpg)
 
 Some basic examples of API commands:
 
@@ -106,8 +103,9 @@ To restore, use the `Choose file` and `Upload` buttons.
 
 ### Applying presets at a certain time of day
 
-!!! tip
-    If you want to create a preset that turns on the light to the last effect displayed, uncheck `Use current state` and enter `T=1` into the API Command field.
+:::tip
+If you want to create a preset that turns on the light to the last effect displayed, uncheck `Use current state` and enter `T=1` into the API Command field.
+:::
 
 WLED supports schedules that apply presets automatically at a specified time.
 Use these steps to create a schedule:
@@ -124,9 +122,10 @@ If applicable, daylight saving time is handled automatically.
   - Hours are measured with the 24-hour clock, where midnight is 0:00. Entering "24" will instead activate the preset hourly.
 - Save the settings page! You have successfully set up a schedule :)  
 
-!!! info "Note"
-    This only applies the preset at the _start_ of the specified minute. If you set up two presets, one to turn on the light at 7 and another to turn it off at 8,
-    if WLED is booted at 7:30, the light will not turn on. This should not be an issue in most applications.
+:::note[Note]
+This only applies the preset at the _start_ of the specified minute. If you set up two presets, one to turn on the light at 7 and another to turn it off at 8,
+if WLED is booted at 7:30, the light will not turn on. This should not be an issue in most applications.
+:::
 
 ### Applying presets at sunrise and sunset
 
@@ -134,5 +133,6 @@ Applying a preset at sunrise and/or sunset is also supported, the last two timed
 To calculate the times, WLED needs your location. This is possible with the "Get Location" button in Time & Macro settings if accessed via a browser. If you are using the WLED app, you will need to open [locate.wled.me](https://locate.wled.me/) in your browser and copy the coordinates over to the settings page manually.  
 With the Minutes input field, you may specify an offset of up to 120 minutes before or 120 minutes after the actual sunrise/set time.
 
-!!! warning "Location"
-    Sunrise and sunset calculation do not work if you live in the polar circles (latitude >66.6N or >66.6S).
+:::caution[Location]
+Sunrise and sunset calculation do not work if you live in the polar circles (latitude >66.6N or >66.6S).
+:::

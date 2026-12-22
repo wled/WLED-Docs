@@ -1,14 +1,10 @@
 ---
 title: Palettes
-hide:
-  # - navigation
-  # - toc
 ---
 
-!!! info "Version Info"
-    Beginning in 0.14 up to 10 [Custom Palettes](#custom-palettes) can be uploaded. Starting in v16.0, over 100 custom palettes are supported, a new palette editor is built into the UI, and over 800 additional palettes from the cpt-city collection are available.
-
-
+:::note[Version Info]
+Beginning in 0.14 up to 10 [Custom Palettes](#custom-palettes) can be uploaded. Starting in v16.0, over 100 custom palettes are supported, a new palette editor is built into the UI, and over 800 additional palettes from the cpt-city collection are available.
+:::
 
 |  ID | Name           | Description                                                                                                                                                                                           |
 |----:|----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

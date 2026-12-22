@@ -1,8 +1,5 @@
 ---
 title: ESP32 Recovery
-hide:
-  # - navigation
-  # - toc
 ---
 
 In Platformio IDE open a new terminal and type: **pio run -v -t upload**<br>

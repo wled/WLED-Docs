@@ -1,8 +1,5 @@
 ---
 title: White handling
-hide:
-  # - navigation
-  # - toc
 ---
 
 ### White channel(s) handling
@@ -35,8 +32,9 @@ This is applied to the RGB color only, after the auto white channel calculation.
 
 WLED also supports bus types with two white channels, one with a warm color temperature (e.g. 2700 Kelvin, reddish white) and one with a cold white color temperature (e.g. 8000 Kelvin, bluish white).
 
-!!! info "WWA (warm white + cold white + amber white)"
-    _SK6812 WWA (with 3 channels, warm white, cold white and amber) are supported, but treated as if RGB using the `WS281x` bus type. White spectrum support for this LED type will be added at a later point._
+:::note[WWA (warm white + cold white + amber white)]
+_SK6812 WWA (with 3 channels, warm white, cold white and amber) are supported, but treated as if RGB using the `WS281x` bus type. White spectrum support for this LED type will be added at a later point._
+:::
 
 The overall brightness of the white channels is determined from the auto-white calculation outlined above, and as such is identical in behavior to that of single white channel buses.
 
@@ -51,8 +49,9 @@ Setting this to 100% results in the highest peak brightness output at the neutra
 
 ![](/assets/images/content/wledcct.png)
 
-!!! warning "Additive Blending May Cause Heatup"
-	Make sure your setup can handle driving both white channels at maximum output simultaneously. This results in a higher heat output and might reduce the lifetime of your LEDs. For example, bulbs by Athom are designed for linear blending (0%) and may be damaged by attempting to use additive blending.
+:::caution[Additive Blending May Cause Heatup]
+Make sure your setup can handle driving both white channels at maximum output simultaneously. This results in a higher heat output and might reduce the lifetime of your LEDs. For example, bulbs by Athom are designed for linear blending (0%) and may be damaged by attempting to use additive blending.
+:::
 
 You can limit the maximum allowed additive blending at build time using the `WLED_MAX_CCT_BLEND` macro.  
 For example, add `-D WLED_MAX_CCT_BLEND=0` to your build flags to force linear blending only.

@@ -4,8 +4,9 @@ title: PixelForge
 
 PixelForge is WLED's built-in browser tool for images & scrolling text and accessing additional tools like PixelPaint or the legacy Pixel Art Converter.
 
-!!! warning "ESP8266 Limitation"
-    The GIF image player is **not available on ESP8266** and therefore the image converter is disabled on these controllers. Other tools like PixelPaint are available.
+:::caution[ESP8266 Limitation]
+The GIF image player is **not available on ESP8266** and therefore the image converter is disabled on these controllers. Other tools like PixelPaint are available.
+:::
 
 ## Overview
 
@@ -46,8 +47,9 @@ Once happy with the crop:
 1. Choose a filename (PixelForge warns you if the name already exists on the filesystem).
 2. Click **Save**. The cropped image is saved as a GIF to WLED's internal filesystem.
 
-!!! info "Unsupported Image Formats"
-    If you directly upload an image to your controller through the file editor in a format that is not supported (i.e. anything other than GIF), it still appears in the list but with a **red frame** and cannot be displayed on the LEDs without converting it first.
+:::note[Unsupported Image Formats]
+If you directly upload an image to your controller through the file editor in a format that is not supported (i.e. anything other than GIF), it still appears in the list but with a **red frame** and cannot be displayed on the LEDs without converting it first.
+:::
 
 #### Animated GIFs
 
@@ -68,8 +70,9 @@ The Scrolling Text tab lets you configure and preview and control the **Scrollin
 - Insert dynamic **tokens** (current date, time, temperature, etc.) using the tokens list.
 - Adjust local effect controls (speed, size, colour palette) in the panel below.
 
-!!! info "Preview Limitations"
-    The preview shows only a simulation and does not accurately represent what is shown on the LED matrix. If your text is very short, the preview still shows scrolling but on the actual LEDs it will show as a static, non-scrolling text for example. If you need the text to scroll, make it longer by adding spaces.
+:::note[Preview Limitations]
+The preview shows only a simulation and does not accurately represent what is shown on the LED matrix. If your text is very short, the preview still shows scrolling but on the actual LEDs it will show as a static, non-scrolling text for example. If you need the text to scroll, make it longer by adding spaces.
+:::
 
 See [Custom Fonts](/features/custom-fonts) for information on loading custom `.wbf` font files for use with the Scrolling Text effect.
 

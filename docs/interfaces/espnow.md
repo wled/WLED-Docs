@@ -12,8 +12,9 @@ You can also [build your own remote](https://github.com/DedeHai/WLED-ESPNow-Remo
 
 ESPNow is enabled in **Settings → WiFi**. Once enabled, a **Remote List** section appears on the same page.
 
-!!! warning "Keep Wi-Fi Always On"
-    For ESPNow remotes to work reliably, **Disable WiFi Sleep** must be set to keep Wi-Fi active at all times.
+:::caution[Keep Wi-Fi Always On]
+For ESPNow remotes to work reliably, **Disable WiFi Sleep** must be set to keep Wi-Fi active at all times.
+:::
 
 ---
 
@@ -63,5 +64,3 @@ WLED handles the following button event codes from ESPNow remotes:
 Codes 20–22 were added in v16.0
 
 Additional codes can be used by adding a `remote.json` file. There are some examples on how to do that available [here](https://github.com/DedeHai/WLED-ESPNow-Remote/tree/main/remote-json).
-
-

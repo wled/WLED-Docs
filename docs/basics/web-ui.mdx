@@ -1,9 +1,8 @@
 ---
 title: The Web UI
-hide:
-  # - navigation
-  # - toc
 ---
+
+import { TabItem, Tabs } from "@astrojs/starlight/components";
 
 Once your WLED device is on your network, open its IP address (or mDNS name, like `http://wled-1234.local`) in a browser and you'll land in the web UI. This page is a quick tour of everything you see there. Screenshots are from WLED 16.0.1, older versions look a little different but the layout is the same.
 
@@ -11,17 +10,23 @@ Once your WLED device is on your network, open its IP address (or mDNS name, lik
 
 The UI adapts to your screen width.
 
-=== "Phone"
+<Tabs>
+<TabItem label="Phone">
 
-    ![The WLED web UI on a phone, showing the Colors tab](/assets/images/content/webui_colors.png){ width="320" }
+<img src="/assets/images/content/webui_colors.png" alt="The WLED web UI on a phone, showing the Colors tab" width="320" loading="lazy" />
 
-    On a narrow screen you see one tab at a time. Switch between **Colors**, **Effects**, **Segments** and **Presets** with the tab bar at the bottom.
+On a narrow screen you see one tab at a time. Switch between **Colors**, **Effects**, **Segments** and **Presets** with the tab bar at the bottom.
 
-=== "PC"
+</TabItem>
 
-    ![The WLED web UI in PC mode, showing all tabs side by side](/assets/images/content/webui_pc_mode.png)
+<TabItem label="PC">
 
-    On a wide screen a **PC Mode** button appears in the top bar and the tabs spread out side by side, so you can pick a color, an effect and a preset without switching views.
+![The WLED web UI in PC mode, showing all tabs side by side](/assets/images/content/webui_pc_mode.png)
+
+On a wide screen a **PC Mode** button appears in the top bar and the tabs spread out side by side, so you can pick a color, an effect and a preset without switching views.
+
+</TabItem>
+</Tabs>
 
 ## The Top Bar
 
@@ -39,11 +44,11 @@ The bar at the top is always visible. From left to right:
 
 The slider next to the gear icon is the master brightness.
 
-![Dragging the master brightness slider](/assets/images/content/webui_brightness.gif){ width="292" }
+<img src="/assets/images/content/webui_brightness.gif" alt="Dragging the master brightness slider" width="292" loading="lazy" />
 
 ## Colors Tab
 
-![Picking colors and a palette on the Colors tab](/assets/images/content/webui_colors.gif){ width="320" }
+<img src="/assets/images/content/webui_colors.gif" alt="Picking colors and a palette on the Colors tab" width="320" loading="lazy" />
 
 This is where you pick what color your LEDs show:
 
@@ -57,7 +62,7 @@ Depending on your LED setup you may see extra sliders here, for example a white 
 
 ## Effects Tab
 
-![Scrolling and picking from the effect list](/assets/images/content/webui_effects.gif){ width="320" }
+<img src="/assets/images/content/webui_effects.gif" alt="Scrolling and picking from the effect list" width="320" loading="lazy" />
 
 Pick from the full [effect list](/features/effects), with a search box at the top. The icons behind each effect name tell you what it works with:
 
@@ -71,7 +76,7 @@ The sliders below the list control the running effect. Every effect has **speed*
 
 ## Segments Tab
 
-![A strip split into four named segments, each with its own power and brightness](/assets/images/content/webui_segments.gif){ width="320" }
+<img src="/assets/images/content/webui_segments.gif" alt="A strip split into four named segments, each with its own power and brightness" width="320" loading="lazy" />
 
 [Segments](/features/segments) split your LEDs into parts that can each run their own colors and effects. Here you can add segments, name them, set their boundaries, and pick the transition time and blend style used when anything changes. Each segment also has its own power button and brightness slider.
 
@@ -83,12 +88,12 @@ The sliders below the list control the running effect. Every effect has **speed*
 
 ## Info Panel
 
-![The info panel](/assets/images/content/webui_info.png){ width="320" }
+<img src="/assets/images/content/webui_info.png" alt="The info panel" width="320" loading="lazy" />
 
 The **Info** button shows what your device is up to: WLED version, WiFi signal strength, uptime, current time, free memory, LED count and estimated current draw. Builds with usermods (like audio reactive) show their status here too.
 
 ## Config
 
-![The settings menu](/assets/images/content/webui_settings_menu.png){ width="320" }
+<img src="/assets/images/content/webui_settings_menu.png" alt="The settings menu" width="320" loading="lazy" />
 
 The **Config** button opens the settings menu, where the real setup happens: WiFi, LED hardware, sync interfaces, time and security. Every settings page is covered in detail on the [Settings](/features/settings) page.

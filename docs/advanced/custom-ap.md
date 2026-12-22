@@ -1,12 +1,10 @@
 ---
 title: Custom Access Point SSID and Password
-hide:
-  # - navigation
-  # - toc
 ---
 
-!!! warning
-    _Note: These options change the documented access point name and password. The WLED community does not recommend changing these settings unless you are familiar with the risks._
+:::caution[Warning]
+_Note: These options change the documented access point name and password. The WLED community does not recommend changing these settings unless you are familiar with the risks._
+:::
 
 Three compile time defines are available to modify the access point name. These are `WLED_AP_SSID`, `WLED_AP_PASS`, and `WLED_AP_SSID_UNIQUE`. Defining `WLED_AP_SSID` will set the SSID to the value of the define. Defining `WLED_AP_PASS` will set the password to the value of the define. Defining `WLED_AP_SSID_UNIQUE` will append the last 6 digits of the MAC address to the SSID.
 
@@ -20,7 +18,9 @@ Defining `WLED_AP_SSID` will set the SSID to the value of the define. This is us
 ### Modifying the Access Point Password
 Defining `WLED_AP_PASS` will set the password to the value of the define. This is useful to set a device specific access point password. For example, if you have multiple WLED devices, you can set the password to the device name.
 
-!!! tip
+:::tip
+:::
+
 If `WLED_AP_PASS` is defined, but `WLED_AP_SSID` is not, the compilation will fail. Ensure you define both `WLED_AP_SSID` and `WLED_AP_PASS` if you wish to change the access point password. Please also change the SSID if you wish to set a custom password.
 
 `WLED_AP_PASS` is a string value, and as such needs to be defined with `"` surrounding it. For example, `#define WLED_AP_PASS "MyWLEDPass"` or `-D WLED_AP_PASS='"MyWLEDPass"'` in the `build_flags` of `platformio.ini`.
