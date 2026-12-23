@@ -7,7 +7,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "17 4 * * *" # daily, keeps the release version in the header current
+    - cron: "17 4 * * *" # daily, keeps the release and star count in the header current
 
 permissions:
   contents: read

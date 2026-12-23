@@ -38,12 +38,13 @@ export default defineConfig({
         Footer: "./src/components/Footer.astro",
         Hero: "./src/components/Hero.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
+        SocialIcons: "./src/components/SocialIcons.astro",
       },
       // Also apply callouts and heading links to the pages in docs/
       markdown: { processedDirs: ["./docs"] },
       editLink: { baseUrl: "https://github.com/wled/WLED-Docs/edit/main/" },
+      // GitHub is added by the SocialIcons component
       social: [
-        { icon: "github", label: "GitHub", href: "https://github.com/wled/WLED" },
         { icon: "discord", label: "Discord", href: "https://discord.gg/QAh7wJHrRM" },
         { icon: "discourse", label: "Forum", href: "https://wled.discourse.group/" },
       ],

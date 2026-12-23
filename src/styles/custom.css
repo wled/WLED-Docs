@@ -23,3 +23,12 @@
 .header > :has(> site-search) {
   justify-content: flex-end;
 }
+
+/* Neutral icons in the header and mobile menu, accent color only on hover.
+   Starlight's "white" is dark in light mode. */
+.social-icons a {
+  color: var(--sl-color-white);
+}
+.social-icons a:hover {
+  color: var(--sl-color-text-accent);
+}
