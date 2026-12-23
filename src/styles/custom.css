@@ -10,6 +10,25 @@
   --sl-color-accent: #a65b00;
   --sl-color-accent-high: #5c3300;
 }
+:root[data-theme="dark"] {
+  --sl-color-text: hsl(0, 0%, 85%);    /* body text */
+  --sl-color-black: hsl(0, 0%, 10%);   /* content background, search box */
+  --sl-color-gray-6: hsl(0, 0%, 16%);  /* menu and header background, divider lines */
+  --sl-color-gray-5: hsl(0, 0%, 24%);  /* borders, inline code background */
+}
+
+/* Admonitions: one color per type */
+.starlight-aside--note    { --admonition: #448aff; }
+.starlight-aside--tip     { --admonition: #00bfa5; }
+.starlight-aside--caution { --admonition: #ff9100; }
+.starlight-aside--danger  { --admonition: #ff5252; }
+
+/* Border, title and background are derived from it, in dark and light mode */
+.starlight-aside {
+  --sl-color-asides-border: var(--admonition);
+  --sl-color-asides-text-accent: color-mix(in srgb, var(--admonition) 60%, var(--sl-color-white));
+  background-color: color-mix(in srgb, var(--admonition) 15%, var(--sl-color-bg));
+}
 
 /* The full-width hero must not cause horizontal scrolling */
 [data-has-hero] .main-frame {
