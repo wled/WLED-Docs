@@ -52,6 +52,11 @@ const { title = data.title, tagline, actions = [] } = data.hero ?? {};
     color: #fff;
     text-align: center;
   }
+  @media (min-width: 50rem) {
+    .hero {
+      min-height: min(56rem, 75vh);
+    }
+  }
   .background {
     position: absolute;
     inset: 0;
@@ -77,7 +82,7 @@ const { title = data.title, tagline, actions = [] } = data.hero ?? {};
     max-width: 46rem;
   }
   .logo {
-    width: min(24rem, 80%);
+    width: min(36rem, 90%);
     height: auto;
   }
   h1 {

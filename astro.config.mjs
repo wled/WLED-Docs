@@ -32,13 +32,12 @@ export default defineConfig({
     starlight({
       title: "WLED",
       description: "Documentation for WLED, the open source firmware for ESP32 boards that controls addressable LEDs.",
-      logo: { src: "./src/assets/akemi.png", alt: "" },
       favicon: "/assets/images/ui/aircoookie/blurple.png",
       customCss: ["./src/styles/custom.css"],
       components: {
-        Banner: "./src/components/Banner.astro",
         Footer: "./src/components/Footer.astro",
         Hero: "./src/components/Hero.astro",
+        SiteTitle: "./src/components/SiteTitle.astro",
       },
       // Also apply callouts and heading links to the pages in docs/
       markdown: { processedDirs: ["./docs"] },
@@ -49,6 +48,7 @@ export default defineConfig({
         { icon: "discourse", label: "Forum", href: "https://wled.discourse.group/" },
       ],
       sidebar,
+      pagination: false,
       head: [
         {
           // Open external links in a new tab

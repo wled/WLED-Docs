@@ -1,5 +1,6 @@
 /* WLED orange as accent color, everything else stays at the Starlight defaults */
 :root {
+  --sl-content-width: 54rem; /* default: 45rem */
   --sl-color-accent-low: #3a2400;
   --sl-color-accent: #b36b00;
   --sl-color-accent-high: #ffb340;
@@ -16,4 +17,9 @@
 }
 [data-has-hero] .main-pane > main > .content-panel:first-of-type {
   padding-top: 0;
+}
+
+/* Search box on the right side of the header, next to the icons */
+.header > :has(> site-search) {
+  justify-content: flex-end;
 }

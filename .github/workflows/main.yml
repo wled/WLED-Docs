@@ -1,11 +1,13 @@
 name: Build and Deploy Documentation
 
-# Build every pull request, deploy every push to the main branch
+# Build every pull request, deploy every push to the main branch and once a day
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *" # daily, keeps the release version in the header current
 
 permissions:
   contents: read
@@ -36,6 +38,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           DEPLOY_ANALYTICS: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Upload site
