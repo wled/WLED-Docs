@@ -1,0 +1,10 @@
+# Preview site at astro.kno.wled.ge. The production site is deployed to GitHub Pages, which ignores this file.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Keep the preview out of search results
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

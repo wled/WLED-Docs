@@ -1,6 +1,6 @@
 /* WLED orange as accent color, everything else stays at the Starlight defaults */
 :root {
-  --sl-content-width: 54rem; /* default: 45rem */
+  --sl-content-width: 56rem; /* default: 45rem */
   --sl-color-accent-low: #3a2400;
   --sl-color-accent: #b36b00;
   --sl-color-accent-high: #ffb340;
