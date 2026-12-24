@@ -45,7 +45,7 @@ reviews:
     instructions: |
         For each newly added usermod or changed repository link:
         1. Validate the index entry against public repository information.
-        2. Check that the repository supports issue tracking (`https://<repo-URL>/issues`), so users are able to directly report problems to the author.
+        2. Check that the external repository supports issue tracking (`https://<repo-URL>/issues`), so users are able to directly report problems to the author.
         3. If external source is accessible, inspect the implementation,
            library.json, README, and license. Out-of-tree usermods reside
            in separate repositories; inspect relevant root-level .cpp/.h/.hpp
@@ -59,6 +59,9 @@ reviews:
         Check Usermod inheritance, REGISTER_USERMOD(), library.json
         build.libArchive: false, non-blocking loop() behavior, platform
         claims, and dependency declarations.
+
+        Check that user documentation in English is availeable. Check that source code comments are in English, 
+        so any potential user is able to inspect and understand the source code.
 
         Check GPIO allocation and failure handling through PinManager.
         For the global I2C bus, do not require separate usermod pin
