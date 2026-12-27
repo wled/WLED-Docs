@@ -45,6 +45,7 @@ Enigmalight | Ambilight clone for broadcom based linux receivers.  It supports m
 [Q Light Controller+](https://www.qlcplus.org/) | QLC+ is a free and cross-platform software to control DMX or analog lighting systems like moving heads, dimmers, scanners etc. QLC+ runs on Linux, Windows (XP+), macOS (10.7+) and the Raspberry Pi. WLED can be used with E1.31 (sACN). use major version 4, as 5 is in development.
 [RustyLights](https://github.com/appliedapp/rusty_lights) | Resource-efficient audio-reactive LED visualizer written in Rust. Captures audio, processes it through a DSP pipeline, and outputs to LED strips via E1.31/sACN, DDP, or Art-Net. Designed to run on a Raspberry Pi with sub-5% CPU usage.
 [TizenAmbilight](https://github.com/RitwickVerma/TizenAmbilight) | Ambilight for Samsung Tizen TVs without a capture card or HDMI splitter: a sideloaded Tizen .NET service (installed through the TV's Developer Mode, not the Samsung app store) that reads the TV's own decoded video plane and streams DRGB over UDP. Support varies by model; check the project's compatibility table before installing. On DRM-protected video it falls back to the TV's coarser hardware colour sampler.
+[Lumina](https://lumina.tukies.uk/wled-music-sync/) | iPhone, iPad and Mac app that syncs WLED strips and 2D matrices to music over DDP, together with Philips Hue, Nanoleaf, LIFX and Govee lights. Free to use, with an optional paid upgrade.
 
 ## Various
 
