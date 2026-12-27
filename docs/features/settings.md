@@ -165,7 +165,7 @@ Enable custom CSS | Y/N | Apply a custom CSS file uploaded to the device
 Background opacity | 0..1 | Transparency of the background layer
 BG HEX color | hex | Solid background color
 BG image / Random BG image / BG image URL | - | Upload a background image, use a random one, or point at a URL
-Enable custom Holidays list | Y/N | Use your own list of holidays for the holiday-themed UI decorations, uploaded to the device as a JSON file
+Enable custom Holidays list / Disable seasonal backgrounds (use own list) | Y/N | Use your own list of holidays for the holiday-themed UI decorations, uploaded to the device as a JSON file. The newer "Disable seasonal backgrounds" option does so even if no custom list is provided.
 Clear local storage | - | Clears the preset and palette data this browser has cached. The UI settings above are kept
 
 ## Sync settings
