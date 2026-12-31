@@ -17,7 +17,7 @@ Sorting: 5v data only, 5v Data + Clock, 12v data only
 |---|---|---|
 SK6812 | 5&nbsp;V / 12&nbsp;V | RGBW
 WS2811 | 5&nbsp;V / 12&nbsp;V | usually found in IP68 sealed 12mm pixel strings
-WS2812B | 5&nbsp;V |
+WS2812B | 5&nbsp;V | newer V6 revision: see note below
 WS2813 | 5&nbsp;V | has a backup data line
 APA102 | 5&nbsp;V | using 2 data pins, Clock and Data
 LPD8806 | 5&nbsp;V | using 2 data pins, Clock and Data
@@ -35,6 +35,23 @@ LPD6803 | 12&nbsp;V |
 P9813 | 5-24&nbsp;V |
 TM1829 | 5-24&nbsp;V |
 UCS8904 | 5-24&nbsp;V | RGBW
+
+!!! info "WS2812B revisions"
+    Strips sold as WS2812B may use different revisions of the LED. The
+    current V6 revision keeps the same package, timing and brightness,
+    so existing WLED settings work unchanged. Two differences are
+    useful to know:
+
+    - **Logic level:** the data input threshold is 0.55 × VDD, so a
+      3.3 V data signal from an ESP32/ESP8266 is recognised reliably
+      even when the strip is powered at 5 V. A level shifter is
+      usually not needed for V6 strips.
+    - **Standby current:** about 0.7 µA per LED, so long strips draw
+      almost no current while off. The LEDs also run normally from a
+      3.3 V supply, and V6 strip segments can be joined in either
+      direction (the data signal has no fixed direction).
+
+    Datasheet (manufacturer): [WS2812B-V6](https://www.world-semi.com/products/ws2812b-v6.html)
 
 ## Non-Addressable LED Strips
 
