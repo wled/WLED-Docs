@@ -37,6 +37,7 @@ To help people find your usermod even before it appears here, tag your GitHub re
 | [wizlights](https://github.com/eibanez/wled-usermod-wizlights) | Controlling Wiz lights with WLED | @eibanez | both | EUPL | |
 |[Sensor Hub](https://lost-hope.github.io/sensor-hub-site/)|A sensor hub that lets you connect multiple sensors, that are then shown in the info tab, published via mqtt and API and being made available for consumers| `@lost-hope` | both | EUPL |Coauthored with AI|
 | [Tetris AI](https://github.com/muebau/wled-usermod-tetrisai) | Self-playing Tetris game as effect 'Tetris AI' for 2D matrices; web installer with prebuilt firmware | @muebau | both | EUPL-1.2 | Formerly `TetrisAI_v2` in the WLED repository |
+| [Sinric Pro Google Home](https://github.com/ian-zamba/wled-usermod-sinricpro) | Google Home voice control through Sinric Pro, without Home Assistant | @ian-zamba | esp32 | EUPL-1.2 | No SSL; tested on WLED 16.0.1 |
 
 
 ## Adding your usermod to the list
